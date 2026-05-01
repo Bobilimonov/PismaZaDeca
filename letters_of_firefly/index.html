@@ -1,0 +1,1228 @@
+<!DOCTYPE html>
+<html lang="bg" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
+
+    <title>Писмата на Светулката | Вълшебни писма за деца</title>
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Preload Hero Images for LCP Optimization -->
+    <link rel="preload" as="image" href="assets/BGP.webp" media="(max-width: 767px)">
+    <link rel="preload" as="image" href="assets/BG1.webp" media="(min-width: 768px)">
+
+    <!-- AOS Animation Library -->
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest" defer></script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body class="bg-[#FAF6EE] text-[#1A4A4A] min-h-screen overflow-x-hidden selection:bg-gold/30 selection:text-[#1A4A4A]">
+
+    <!-- Custom Cursor Elements -->
+    <div id="cursor-dot"></div>
+
+    <!-- Navigation -->
+    <nav id="main-nav"
+        class="fixed top-0 left-0 w-full z-50 transition-all duration-300 backdrop-blur-sm border-b border-white/5 bg-night-300/90 shadow-lg flex items-center py-0"
+        style="height: 72px;">
+        <div class="w-full px-2 sm:px-4 lg:px-[1.5vw] flex justify-between items-center">
+            <a href="#" class="flex items-center gap-2 group">
+                <i data-lucide="sparkles" class="text-gold w-5 h-5 transition-transform group-hover:rotate-12"></i>
+                <div class="flex flex-col leading-none">
+                    <span class="text-xl font-serif font-bold text-cream tracking-wider">Писма</span>
+                    <span class="text-xl font-serif font-bold text-cream tracking-wider">за деца</span>
+                </div>
+            </a>
+            <!-- Desktop Menu -->
+            <ul class="hidden xl:flex items-center gap-6">
+                <li><a href="#how-it-works"
+                        class="text-[13px] font-bold uppercase tracking-widest text-cream/90 hover:text-gold transition-colors relative group"><span
+                            class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-gold transition-all duration-300 group-hover:w-full"></span>Как
+                        работи</a></li>
+                <li class="text-gold/50 text-[10px]">·</li>
+                <li><a href="#pricing"
+                        class="text-[13px] font-bold uppercase tracking-widest text-cream/90 hover:text-gold transition-colors relative group"><span
+                            class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-gold transition-all duration-300 group-hover:w-full"></span>Абонаменти</a>
+                </li>
+                <li class="text-gold/50 text-[10px]">·</li>
+                <li><a href="#heroes"
+                        class="text-[13px] font-bold uppercase tracking-widest text-cream/90 hover:text-gold transition-colors relative group"><span
+                            class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-gold transition-all duration-300 group-hover:w-full"></span>Героите</a>
+                </li>
+                <li class="text-gold/50 text-[10px]">·</li>
+                <li><a href="#faq"
+                        class="text-[13px] font-bold uppercase tracking-widest text-cream/90 hover:text-gold transition-colors relative group"><span
+                            class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-gold transition-all duration-300 group-hover:w-full"></span>ЧЗВ</a>
+                </li>
+                <li class="text-gold/50 text-[10px]">·</li>
+                <li><a href="#"
+                        class="text-[13px] font-bold uppercase tracking-widest text-cream/90 hover:text-gold transition-colors relative group"><span
+                            class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-gold transition-all duration-300 group-hover:w-full"></span>За
+                        нас</a></li>
+                <li class="text-gold/50 text-[10px]">·</li>
+                <li><a href="#"
+                        class="text-[13px] font-bold uppercase tracking-widest text-cream/90 hover:text-gold transition-colors relative group"><span
+                            class="absolute -bottom-1 left-1/2 -translate-x-1/2 w-0 h-[2px] bg-gold transition-all duration-300 group-hover:w-full"></span>Безплатни
+                        активности</a></li>
+            </ul>
+
+            <div class="flex items-center gap-1 sm:gap-2">
+                <!-- Cursor Button (Hidden on Mobile) -->
+                <button id="cursor-toggle"
+                    class="hidden md:flex flex-col items-center gap-1 group px-2 py-1 rounded-xl hover:bg-white/10 transition-colors"
+                    aria-label="Toggle Custom Cursor">
+                    <i data-lucide="mouse-pointer-2" class="w-5 h-5 text-gold"></i>
+                    <span
+                        class="text-[10px] font-bold uppercase tracking-wider text-cream/80 group-hover:text-cream transition-colors">Курсор</span>
+                </button>
+
+                <!-- User Container with Dropdown -->
+                <div class="relative" id="auth-container">
+                    <button id="auth-toggle"
+                        class="flex flex-col items-center gap-1 group px-2 py-1 rounded-xl hover:bg-white/10 transition-colors"
+                        aria-label="Вход / Регистрация">
+                        <i data-lucide="user" class="w-5 h-5 text-gold transition-colors"></i>
+                        <!-- Profile Icon Notification Dot -->
+                        <span id="nav-notif-dot"
+                            class="absolute top-1.5 right-3 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-night-300 hidden"></span>
+                        <span id="auth-tooltip"
+                            class="text-[10px] font-bold uppercase tracking-wider text-cream/80 group-hover:text-cream transition-colors">Вход</span>
+                    </button>
+
+                    <!-- Dropdown positioned relative to the user icon -->
+                    <div id="auth-dropdown"
+                        class="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-48 bg-night-200 border border-gold/20 rounded-xl shadow-[0_0_20px_rgba(255,215,0,0.1)] py-2 hidden opacity-0 transition-opacity duration-200 transform origin-top z-50">
+                        <div class="px-4 py-2 border-b border-white/10 mb-2">
+                            <p class="text-xs text-slate-400">Влезли сте като</p>
+                            <p id="auth-user-name" class="text-sm font-medium text-cream truncate">...</p>
+                        </div>
+                        <a href="profile.html"
+                            class="w-full text-left px-4 py-2 text-xs text-gold hover:bg-white/5 transition-colors flex items-center justify-between mb-1 font-bold uppercase tracking-wide">
+                            <div class="flex items-center gap-2">
+                                <i data-lucide="user" class="w-4 h-4"></i> Моят профил
+                            </div>
+                            <!-- Dropdown Notification Dot -->
+                            <span id="dropdown-notif-dot"
+                                class="w-2.5 h-2.5 bg-red-500 rounded-full hidden shadow-[0_0_8px_rgba(239,68,68,0.8)]"></span>
+                        </a>
+                        <button id="sign-out-btn"
+                            class="w-full text-left px-4 py-2 text-xs text-red-300 hover:text-white transition-colors flex items-center gap-2 font-bold uppercase tracking-wide">
+                            <i data-lucide="log-out" class="w-4 h-4"></i> Изход
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Mobile Burger Button (Hidden on Desktop) -->
+                <button id="mobile-menu-btn"
+                    class="xl:hidden flex flex-col items-center gap-1 group px-2 py-1 rounded-xl hover:bg-white/10 transition-colors"
+                    aria-label="Меню">
+                    <i data-lucide="menu" class="w-5 h-5 text-gold transition-colors"></i>
+                    <span
+                        class="text-[10px] font-bold uppercase tracking-wider text-cream/80 group-hover:text-cream transition-colors">Меню</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Mobile Menu Full Screen Overlay -->
+    <div id="mobile-menu-overlay"
+        class="fixed inset-0 z-[100] bg-night-300/90 backdrop-blur-md flex flex-col justify-center items-center opacity-0 pointer-events-none transition-opacity duration-300">
+        <!-- Close Button -->
+        <button id="mobile-menu-close"
+            class="absolute top-6 right-6 p-2 rounded-full hover:bg-white/10 transition-colors group">
+            <i data-lucide="x" class="w-8 h-8 text-gold group-hover:rotate-90 transition-transform duration-300"></i>
+        </button>
+
+        <!-- Mobile Links -->
+        <ul class="flex flex-col items-center gap-8 text-center w-full px-4">
+            <li><a href="#how-it-works"
+                    class="mobile-link text-3xl font-serif text-cream hover:text-gold hover:scale-110 transition-all inline-block drop-shadow-lg">Как
+                    работи</a></li>
+            <li><a href="#pricing"
+                    class="mobile-link text-3xl font-serif text-cream hover:text-gold hover:scale-110 transition-all inline-block drop-shadow-lg">Абонаменти</a>
+            </li>
+            <li><a href="#heroes"
+                    class="mobile-link text-3xl font-serif text-cream hover:text-gold hover:scale-110 transition-all inline-block drop-shadow-lg">Героите</a>
+            </li>
+            <li><a href="#faq"
+                    class="mobile-link text-3xl font-serif text-cream hover:text-gold hover:scale-110 transition-all inline-block drop-shadow-lg">ЧЗВ</a>
+            </li>
+            <li><a href="#"
+                    class="mobile-link text-3xl font-serif text-cream hover:text-gold hover:scale-110 transition-all inline-block drop-shadow-lg">За
+                    нас</a></li>
+            <li><a href="#"
+                    class="mobile-link text-3xl font-serif text-gold hover:scale-110 transition-all inline-block drop-shadow-[0_0_15px_rgba(255,215,0,0.4)]">Безплатни
+                    активности</a></li>
+        </ul>
+
+        <!-- Watermark / Decor -->
+        <i data-lucide="sparkles" class="absolute bottom-10 text-white/5 w-32 h-32 pointer-events-none"></i>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="relative min-h-screen flex items-center overflow-hidden bg-night-300" id="hero">
+        <!-- Hero Background Image -->
+        <div class="absolute inset-0 z-0">
+            <picture class="absolute inset-0 z-0">
+                <source media="(max-width: 767px)" srcset="assets/BGP.webp">
+                <source media="(min-width: 768px)" srcset="assets/BG1.webp">
+                <img src="assets/BG1.webp" alt="Magical writing room" id="hero-bg" fetchpriority="high"
+                    class="object-contain object-top md:object-cover md:object-center">
+            </picture>
+        </div>
+
+        <!-- Content wrapper -->
+        <div class="relative z-20 min-h-screen flex items-center pt-12">
+            <div class="container mx-auto px-[5vw] grid lg:grid-cols-2 gap-12 items-center relative z-10">
+                <!-- Left: Text -->
+                <div class="md:text-left mx-auto md:mx-0 px-4" id="hero-text">
+                    <div class="flex flex-col items-center md:items-start gap-5 md:gap-6 text-center md:text-left"
+                        data-aos="fade-up">
+                        <!-- Main Title (Uniform, Fine-tuned shadows) -->
+                        <h1 class="font-serif font-bold text-white text-[2rem] leading-[1.25] md:text-[2.75rem] lg:text-[3.25rem] max-w-xl lg:max-w-[22ch]"
+                            style="text-shadow: 0 6px 18px rgba(0,0,0,0.8), 0 2px 4px rgba(0,0,0,0.4);">
+                            Персонализирано писмо за Вашето дете от приятел, който му разкрива тайните на света.
+                        </h1>
+
+                    </div>
+
+                    <div class="flex flex-col gap-6 pt-8 items-center md:items-start" data-aos="fade-up"
+                        data-aos-delay="200">
+                        <a href="#pricing"
+                            class="group relative px-8 py-4 bg-gold border border-gold rounded-2xl overflow-hidden transition-all duration-300 hover:scale-105 cursor-none-target inline-block hover:shadow-[0_0_30px_rgba(255,215,0,0.4)]">
+                            <div
+                                class="absolute inset-0 bg-white/20 scale-x-0 group-hover:scale-x-100 transition-transform origin-left duration-500 ease-out">
+                            </div>
+                            <span
+                                class="relative z-10 font-bold text-night-300 text-lg flex items-center gap-3 tracking-wide">
+                                Поръчай писмо от 4.99€
+                            </span>
+                        </a>
+                        <div class="h-4"></div> <!-- Small spacer -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Emotional Ribbon -->
+    <section id="emotional-ribbon" class="relative pt-8 pb-4 md:pt-10 md:pb-6 border-t border-gold/30">
+        <div class="container mx-auto px-6">
+            <div class="max-w-4xl mx-auto text-center" data-aos="fade-up">
+                <div class="flex flex-col items-center gap-4 font-serif font-bold">
+                    <div>
+                        <span class="inline-block text-lg md:text-xl tracking-tight leading-tight px-1 pb-[1px]"
+                            style="background-color: #fef08a; border-bottom: 2px solid #1A4A4A; color: #1A4A4A;">
+                            Спомняте ли си трепета от истински плик в пощенската кутия, адресиран лично до Вас?
+                        </span>
+                    </div>
+                    <div>
+                        <span class="inline-block text-lg md:text-xl tracking-tight leading-tight px-1 pb-[1px]"
+                            style="background-color: #fef08a; border-bottom: 2px solid #1A4A4A; color: #1A4A4A;">
+                            Онова вълнение, докато разгръщате листа хартия?
+                        </span>
+                    </div>
+                    <div>
+                        <span class="inline-block text-lg md:text-xl tracking-tight leading-tight px-1 pb-[1px]"
+                            style="background-color: #fef08a; border-bottom: 2px solid #1A4A4A; color: #1A4A4A;">
+                            Точно това преживяване искаме да подарим на Вашето дете.
+                        </span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- How it works -->
+    <section class="pt-16 pb-16 relative flex flex-col items-center overflow-hidden" id="how-it-works">
+
+
+        <div class="container mx-auto px-[5vw] relative z-10 max-w-7xl">
+            <div class="mb-12 md:mb-20 text-center" data-aos="fade-up">
+                <span class="text-gold uppercase tracking-[0.2em] text-sm font-bold mb-4 block subtitle-shadow">Как
+                    работи</span>
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-[#348888] drop-shadow-sm">Магия в
+                    три стъпки</h2>
+            </div>
+
+            <!-- Cards Container -->
+            <div class="grid md:grid-cols-3 gap-8 lg:gap-12 relative">
+
+                <!-- Desktop Connector Line SVG -->
+                <svg class="hidden md:block absolute top-[100px] left-[18%] w-[64%] h-[120px] z-0 pointer-events-none"
+                    preserveAspectRatio="none" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                    <path d="M 0,0 C 30,0 20,100 50,100 C 80,100 70,0 100,0" vector-effect="non-scaling-stroke"
+                        stroke="url(#paint0_linear)" stroke-width="2" stroke-dasharray="6 6" />
+                    <defs>
+                        <linearGradient id="paint0_linear" x1="0" y1="0" x2="100" y2="0" gradientUnits="userSpaceOnUse">
+                            <stop stop-color="#FFD700" stop-opacity="0" />
+                            <stop offset="0.2" stop-color="#FFD700" stop-opacity="0.8" />
+                            <stop offset="0.5" stop-color="#0ea5e9" stop-opacity="0.8" />
+                            <stop offset="0.8" stop-color="#e11d48" stop-opacity="0.8" />
+                            <stop offset="1" stop-color="#e11d48" stop-opacity="0" />
+                        </linearGradient>
+                    </defs>
+                </svg>
+
+                <!-- Step 1 -->
+                <div class="relative group md:mt-0 cursor-none-target" data-aos="fade-up" data-aos-delay="0">
+                    <div
+                        class="glass-panel p-8 lg:p-10 rounded-[2rem] h-full relative overflow-hidden transition-all duration-500 ease-out hover:shadow-[0_20px_40px_rgba(255,215,0,0.15)] hover:-translate-y-4 border border-white/60 hover:border-gold/50 bg-white/70 backdrop-blur-xl">
+                        <!-- Huge faint number -->
+                        <div
+                            class="absolute -right-4 -bottom-4 text-[14rem] leading-none font-serif font-black text-night-300 opacity-[0.02] group-hover:opacity-[0.06] transition-opacity duration-500 group-hover:scale-110 origin-bottom-right pointer-events-none select-none">
+                            1</div>
+
+                        <!-- Floating icon -->
+                        <div
+                            class="relative w-20 h-20 rounded-3xl bg-gradient-to-br from-[#FAF6EE] to-gold/20 flex items-center justify-center shadow-[0_8px_20px_rgba(255,215,0,0.2)] border border-white mb-8 group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-500 z-10">
+                            <div class="absolute inset-0 bg-gold/20 rounded-3xl animate-ping opacity-20 group-hover:opacity-40 transition-opacity"
+                                style="animation-duration: 3s;"></div>
+                            <i data-lucide="pen-tool" class="w-10 h-10 text-gold-dark relative z-10 drop-shadow-sm"></i>
+                        </div>
+
+                        <div class="relative z-10">
+                            <h3
+                                class="text-2xl lg:text-3xl font-serif font-bold text-night-300 mb-4 group-hover:text-gold-dark transition-colors">
+                                1. Приятелят се запознава с детето</h3>
+                            <p class="text-night-200 leading-relaxed text-[15px] lg:text-base">Разказвате ни кой е
+                                малкият изследовател и приятелят подготвя писмо точно за него с тайни, мисии и реални
+                                открития за природата и света около нас.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="relative group md:mt-24 cursor-none-target" data-aos="fade-up" data-aos-delay="150">
+                    <div
+                        class="glass-panel p-8 lg:p-10 rounded-[2rem] h-full relative overflow-hidden transition-all duration-500 ease-out hover:shadow-[0_20px_40px_rgba(14,165,233,0.15)] hover:-translate-y-4 border border-white/60 hover:border-sky-400/50 bg-white/70 backdrop-blur-xl">
+                        <div
+                            class="absolute -right-4 -bottom-4 text-[14rem] leading-none font-serif font-black text-night-300 opacity-[0.02] group-hover:opacity-[0.06] transition-opacity duration-500 group-hover:scale-110 origin-bottom-right pointer-events-none select-none">
+                            2</div>
+
+                        <!-- Floating icon -->
+                        <div
+                            class="relative w-20 h-20 rounded-3xl bg-gradient-to-br from-[#FAF6EE] to-sky-400/20 flex items-center justify-center shadow-[0_8px_20px_rgba(14,165,233,0.2)] border border-white mb-8 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-500 z-10">
+                            <div class="absolute inset-0 bg-sky-400/20 rounded-3xl animate-ping opacity-20 group-hover:opacity-40 transition-opacity"
+                                style="animation-duration: 3s; animation-delay: 1s;"></div>
+                            <i data-lucide="map" class="w-10 h-10 text-sky-600 relative z-10 drop-shadow-sm"></i>
+                        </div>
+
+                        <div class="relative z-10">
+                            <h3
+                                class="text-2xl lg:text-3xl font-serif font-bold text-night-300 mb-4 group-hover:text-sky-600 transition-colors">
+                                2. Писмото тръгва на път</h3>
+                            <p class="text-night-200 leading-relaxed text-[15px] lg:text-base">Хартиеното писмо пристига
+                                в куриерски автомат/офис или избран адрес. Дигиталното чака в профила — родителят пуска
+                                аудиото,разпечатва активностите и затваря устройството. Детето слуша и твори без екран.
+                            </p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Step 3 -->
+                <div class="relative group md:mt-0 cursor-none-target" data-aos="fade-up" data-aos-delay="300">
+                    <div
+                        class="glass-panel p-8 lg:p-10 rounded-[2rem] h-full relative overflow-hidden transition-all duration-500 ease-out hover:shadow-[0_20px_40px_rgba(225,29,72,0.15)] hover:-translate-y-4 border border-white/60 hover:border-rose-400/50 bg-white/70 backdrop-blur-xl">
+                        <div
+                            class="absolute -right-4 -bottom-4 text-[14rem] leading-none font-serif font-black text-night-300 opacity-[0.02] group-hover:opacity-[0.06] transition-opacity duration-500 group-hover:scale-110 origin-bottom-right pointer-events-none select-none">
+                            3</div>
+
+                        <!-- Floating icon -->
+                        <div
+                            class="relative w-20 h-20 rounded-3xl bg-gradient-to-br from-[#FAF6EE] to-rose-400/20 flex items-center justify-center shadow-[0_8px_20px_rgba(225,29,72,0.2)] border border-white mb-8 group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-500 z-10">
+                            <div class="absolute inset-0 bg-rose-400/20 rounded-3xl animate-ping opacity-20 group-hover:opacity-40 transition-opacity"
+                                style="animation-duration: 3s; animation-delay: 2s;"></div>
+                            <i data-lucide="mailbox" class="w-10 h-10 text-rose-600 relative z-10 drop-shadow-sm"></i>
+                        </div>
+
+                        <div class="relative z-10">
+                            <h3
+                                class="text-2xl lg:text-3xl font-serif font-bold text-night-300 mb-4 group-hover:text-rose-600 transition-colors">
+                                3. Разговорът може да продължи</h3>
+                            <p class="text-night-200 leading-relaxed text-[15px] lg:text-base">Във всяко писмо се крие
+                                бланка и плик за отговор. Детето пише или рисува на своя приятел — и ако изпрати
+                                отговора, влиза в месечния конкурс „Звезда на изследователите” [линк]</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Delivery Modes -->
+    <section class="py-16 md:py-20 relative z-10 delivery-modes-section" id="delivery-modes">
+        <div class="container mx-auto px-[5vw]">
+            <div class="text-center mb-8 md:mb-10" data-aos="fade-up">
+                <span
+                    class="text-gold uppercase tracking-[0.18em] text-xs md:text-sm font-bold block subtitle-shadow">Как
+                    получавате писмото</span>
+            </div>
+
+            <div class="delivery-modes-grid" data-aos="fade-up" data-aos-delay="100">
+                <article class="delivery-mode-card delivery-mode-paper cursor-none-target">
+                    <div class="delivery-mode-head">
+                        <span class="delivery-mode-icon">📬</span>
+                        <h3>Хартиено писмо</h3>
+                    </div>
+                    <p>Пристига физически, мирише на хартия и се разгръща с ръце. Онова рядко вълнение, което
+                        екранът не може да замени.</p>
+                </article>
+
+                <article class="delivery-mode-card delivery-mode-digital cursor-none-target">
+                    <div class="delivery-mode-head">
+                        <span class="delivery-mode-icon">💻</span>
+                        <h3>Дигитално писмо</h3>
+                    </div>
+                    <p>Достъпно в профила по всяко време за слушане, четене, разглеждане онлайн или разпечатване.
+                        Пристига по-бързо и на по-достъпна цена.</p>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- Subscription Plans -->
+    <section class="py-16 relative z-10" id="pricing">
+        <div class="container mx-auto px-[5vw]">
+            <div class="mb-20 text-center">
+                <span class="text-gold uppercase tracking-[0.2em] text-sm font-bold mb-4 block subtitle-shadow">Изберете
+                    своя
+                    план
+                </span>
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-[#348888]">Магически Абонаменти</h2>
+            </div>
+
+            <div class="mb-0 flex items-center justify-center translate-y-2" data-aos="fade-up" data-aos-delay="100">
+                <span
+                    class="inline-flex items-center gap-2 px-6 py-2 bg-[#348888]/70 backdrop-blur-md text-gold rounded-full text-xs font-bold uppercase tracking-widest shadow-xl border border-gold/30">
+                    <span class="text-base">📬</span> Хартиено писмо
+                </span>
+            </div>
+
+            <div class="relative group/pricing">
+                <!-- Pricing Scroll Buttons -->
+                <button id="pricing-scroll-left"
+                    class="absolute -left-4 top-1/2 -translate-y-1/2 z-20 bg-black/60 hero-scroll-btn rounded-full text-gold border border-gold/30 backdrop-blur-md hidden opacity-0 lg:group-hover/pricing:opacity-100 transition-all hover:scale-110 cursor-none-target shadow-lg"
+                    aria-label="Предишен">
+                    <i data-lucide="chevron-left" class="w-6 h-6"></i>
+                </button>
+                <button id="pricing-scroll-right"
+                    class="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-black/60 hero-scroll-btn rounded-full text-gold border border-gold/30 backdrop-blur-md hidden lg:group-hover/pricing:opacity-100 transition-all hover:scale-110 cursor-none-target shadow-lg"
+                    aria-label="Следващ">
+                    <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                </button>
+
+                <div id="pricing-container"
+                    class="flex lg:grid overflow-x-auto lg:overflow-x-visible snap-x snap-mandatory no-scrollbar lg:grid-cols-4 gap-6 items-stretch pb-8 lg:pb-0 px-4 lg:px-0 pt-8">
+                    <!-- 12 Months -->
+                    <div data-aos="fade-up" data-aos-delay="0"
+                        class="glass-panel rounded-3xl p-6 relative flex flex-col h-full border-gold/40 shadow-[0_0_30px_rgba(255,215,0,0.05)] cursor-none-target min-w-[85vw] sm:min-w-[300px] lg:min-w-0 snap-center">
+                        <div
+                            class="absolute -top-4 left-1/2 -translate-x-1/2 bg-gold text-white px-4 py-1 rounded-full text-[10px] font-bold uppercase tracking-wider shadow-lg whitespace-nowrap">
+                            Най-популярен</div>
+                        <h3 class="text-xl font-serif font-bold text-night-300 mb-1">Четири сезона</h3>
+                        <div class="text-night-200 text-xs mb-4 font-medium">12 месеца приятелство и знания</div>
+                        <div class="mb-4 pb-4 border-b border-night-300/10 flex items-center justify-between">
+                            <div class="flex-1">
+                                <div class="text-2xl font-bold text-gold leading-tight">5.75 €</div>
+                                <div class="text-night-100 text-[10px]">11.25 лв. <span class="opacity-60">(на
+                                        писмо)</span></div>
+                            </div>
+                            <div class="w-px h-8 bg-night-300/10 mx-3"></div>
+                            <div class="flex-1 text-right">
+                                <div class="text-base font-bold text-night-300 leading-tight">69.00 €</div>
+                                <div class="text-night-100 text-[10px] font-bold">135.00 лв. <span
+                                        class="text-[10px] font-semibold text-night-200/70">общо</span></div>
+                            </div>
+                        </div>
+                        <ul class="space-y-3 mb-6 text-night-200 flex-grow text-sm">
+                            <li class="flex items-start gap-2"><i data-lucide="check"
+                                    class="w-4 h-4 text-gold shrink-0 mt-0.5"></i> <span>12 персонализирани писма</span>
+                            </li>
+                            <li class="flex items-start gap-2"><i data-lucide="gift"
+                                    class="w-4 h-4 text-gold shrink-0 mt-0.5"></i> <span
+                                    class="text-gold font-bold">Подарък: Вълшебна кутия</span></li>
+                        </ul>
+                        <a href="order.html?plan=12"
+                            class="w-full text-center py-3 bg-gold text-white text-sm font-bold rounded-xl hover:bg-gold/80 transition-all mt-auto shadow-lg shadow-gold/20">Избери
+                            план</a>
+                    </div>
+
+                    <!-- 6 Months -->
+                    <div data-aos="fade-up" data-aos-delay="100"
+                        class="glass-panel rounded-3xl p-6 relative flex flex-col h-full cursor-none-target min-w-[85vw] sm:min-w-[300px] lg:min-w-0 snap-center">
+                        <h3 class="text-xl font-serif font-bold text-night-300 mb-1">Вълшебен Полусезон</h3>
+                        <div class="text-night-200 text-xs mb-4 font-medium">6 месеца открития и изненади </div>
+                        <div class="mb-4 pb-4 border-b border-night-300/10 flex items-center justify-between">
+                            <div class="flex-1">
+                                <div class="text-2xl font-bold text-gold leading-tight">6.00 €</div>
+                                <div class="text-night-100 text-[10px]">11.74 лв. <span class="opacity-60">(на
+                                        писмо)</span></div>
+                            </div>
+                            <div class="w-px h-8 bg-night-300/10 mx-3"></div>
+                            <div class="flex-1 text-right">
+                                <div class="text-base font-bold text-night-300 leading-tight">36.00 €</div>
+                                <div class="text-night-100 text-[10px] font-bold">70.44 лв. <span
+                                        class="text-[10px] font-semibold text-night-200/70">общо</span></div>
+                            </div>
+                        </div>
+                        <ul class="space-y-3 mb-6 text-night-200 flex-grow text-sm">
+                            <li class="flex items-start gap-2"><i data-lucide="check"
+                                    class="w-4 h-4 text-gold shrink-0 mt-0.5"></i> <span>6 персонализирани писма</span>
+                            </li>
+                            <li class="flex items-start gap-2"><i data-lucide="check"
+                                    class="w-4 h-4 text-gold shrink-0 mt-0.5"></i> <span>Вълшебен печат на всяко
+                                    писмо</span></li>
+                        </ul>
+                        <a href="order.html?plan=6"
+                            class="w-full text-center py-3 border border-gold text-gold text-sm font-bold rounded-xl hover:bg-gold hover:text-white transition-all mt-auto shadow-sm hover:shadow-gold/20">Избери
+                            план</a>
+                    </div>
+
+                    <!-- 3 Months -->
+                    <div data-aos="fade-up" data-aos-delay="200"
+                        class="glass-panel rounded-3xl p-6 relative flex flex-col h-full cursor-none-target min-w-[85vw] sm:min-w-[300px] lg:min-w-0 snap-center">
+                        <h3 class="text-xl font-serif font-bold text-night-300 mb-1">Сезон на откривателя</h3>
+                        <div class="text-night-200 text-xs mb-4 font-medium">3 месеца писма - един нов ритуал</div>
+                        <div class="mb-4 pb-4 border-b border-night-300/10 flex items-center justify-between">
+                            <div class="flex-1">
+                                <div class="text-2xl font-bold text-gold leading-tight">6.50 €</div>
+                                <div class="text-night-100 text-[10px]">12.71 лв. <span class="opacity-60">(на
+                                        писмо)</span></div>
+                            </div>
+                            <div class="w-px h-8 bg-night-300/10 mx-3"></div>
+                            <div class="flex-1 text-right">
+                                <div class="text-base font-bold text-night-300 leading-tight">19.50 €</div>
+                                <div class="text-night-100 text-[10px] font-bold">38.13 лв. <span
+                                        class="text-[10px] font-semibold text-night-200/70">общо</span></div>
+                            </div>
+                        </div>
+                        <ul class="space-y-3 mb-6 text-night-200 flex-grow text-sm">
+                            <li class="flex items-start gap-2"><i data-lucide="check"
+                                    class="w-4 h-4 text-gold shrink-0 mt-0.5"></i> <span>3 персонализирани писма</span>
+                            </li>
+                            <li class="flex items-start gap-2"><i data-lucide="check"
+                                    class="w-4 h-4 text-gold shrink-0 mt-0.5"></i> <span>Вълшебен печат на всяко
+                                    писмо</span></li>
+                        </ul>
+                        <a href="order.html?plan=3"
+                            class="w-full text-center py-3 border border-gold text-gold text-sm font-bold rounded-xl hover:bg-gold hover:text-white transition-all mt-auto shadow-sm hover:shadow-gold/20">Избери
+                            план</a>
+                    </div>
+
+                    <!-- 1 Month / Single Letter -->
+                    <div data-aos="fade-up" data-aos-delay="300"
+                        class="glass-panel rounded-3xl p-6 relative flex flex-col h-full cursor-none-target min-w-[85vw] sm:min-w-[300px] lg:min-w-0 snap-center">
+                        <h3 class="text-xl font-serif font-bold text-night-300 mb-1">Първа искра</h3>
+                        <div class="text-night-200 text-xs mb-4 font-medium">Пробвайте магията - без ангажимент</div>
+                        <div class="mb-4 pb-4 border-b border-night-300/10 flex items-center justify-between">
+                            <div class="flex-1">
+                                <div class="text-2xl font-bold text-gold leading-tight">7.50 €</div>
+                                <div class="text-night-100 text-[10px]">14.67 лв. <span
+                                        class="opacity-60">(еднократно)</span></div>
+                            </div>
+                            <div class="w-px h-8 bg-night-300/10 mx-3"></div>
+                            <div class="flex-1 text-right">
+                                <div class="text-base font-bold text-night-300 leading-tight">7.50 €</div>
+                                <div class="text-night-100 text-[10px] font-bold">14.67 лв. <span
+                                        class="text-[10px] font-semibold text-night-200/70">общо</span></div>
+                            </div>
+                        </div>
+                        <ul class="space-y-3 mb-6 text-night-200 flex-grow text-sm">
+                            <li class="flex items-start gap-2"><i data-lucide="check"
+                                    class="w-4 h-4 text-gold shrink-0 mt-0.5"></i> <span>1 персонализирано писмо</span>
+                            </li>
+                            <li class="flex items-start gap-2"><i data-lucide="check"
+                                    class="w-4 h-4 text-gold shrink-0 mt-0.5"></i> <span>Пълно изживяване</span></li>
+                        </ul>
+                        <a href="order.html?plan=1"
+                            class="w-full text-center py-3 border border-gold text-gold text-sm font-bold rounded-xl hover:bg-gold hover:text-white transition-all mt-auto shadow-sm hover:shadow-gold/20">Избери
+                            план</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Heroes Section -->
+    <section id="heroes" class="py-10 relative z-10 overflow-x-hidden">
+        <!-- Header Container (Centered) -->
+        <div class="max-w-7xl mx-auto px-6 mb-12">
+            <div class="text-center">
+                <span class="text-yellow-400 uppercase tracking-widest text-sm font-bold subtitle-shadow">Запознайте
+                    се</span>
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-[#348888] mt-2">Приятелите от Писма за деца
+                </h2>
+            </div>
+        </div>
+
+        <!-- Heroes Content Container (Bleeds to right) -->
+        <div class="w-full px-6 lg:pl-[max(1.5rem,calc((100vw-1280px)/2+1.5rem))] lg:pr-0 mb-12">
+            <div class="flex flex-col lg:flex-row gap-8 items-stretch">
+                <!-- Svetulcho (Fixed/Featured) -->
+                <div class="w-full lg:w-[380px] flex-shrink-0" data-aos="fade-right">
+                    <div data-hero-id="svetulcho"
+                        class="hero-card p-8 rounded-[3rem] flex flex-col items-center text-center cursor-pointer group border-2 border-gold/40 bg-gold/5 shadow-[0_0_40px_rgba(255,215,0,0.15)] transition-all duration-500 h-full justify-center">
+                        <div
+                            class="w-full aspect-square rounded-[2rem] overflow-hidden mb-8 hero-card-img-container relative shadow-2xl bg-night-300/30">
+                            <img src="assets/svetulcho.webp" alt="Светулчо" loading="lazy" decoding="async"
+                                class="object-contain scale-[1.4] group-hover:scale-[1.5] w-full h-full transition-transform duration-500">
+                        </div>
+                        <h3 class="font-serif text-4xl text-gold mb-2">Светулчо</h3>
+                        <p
+                            class="text-sm font-semibold md:font-medium md:italic text-cream/90 uppercase tracking-[0.2em]">
+                            Твоят нов приятел — пише
+                            лично всеки месец</p>
+                    </div>
+                </div>
+
+                <!-- Others (Carousel) -->
+                <div class="lg:hidden text-center mt-4 -mb-2" data-aos="fade-up">
+                    <p class="text-gold font-serif italic text-lg">ще ги срещнете в писмата на светулчо</p>
+                </div>
+                <div class="w-full lg:flex-1 relative min-w-0 overflow-visible" data-aos="fade-left">
+                    <!-- Carousel Controls -->
+                    <button id="hero-scroll-left"
+                        class="absolute -left-4 top-1/2 -translate-y-1/2 z-20 bg-black/60 hero-scroll-btn rounded-full text-gold border border-gold/30 backdrop-blur-md hidden opacity-0 transition-all hover:scale-110 cursor-none-target shadow-lg"
+                        aria-label="Предишен">
+                        <i data-lucide="chevron-left" class="w-6 h-6"></i>
+                    </button>
+                    <button id="hero-scroll-right"
+                        class="absolute right-4 top-1/2 -translate-y-1/2 z-20 bg-black/60 hero-scroll-btn rounded-full text-gold border border-gold/30 backdrop-blur-md transition-all hover:scale-110 cursor-none-target shadow-lg"
+                        aria-label="Следващ">
+                        <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                    </button>
+
+                    <!-- Scroll Container -->
+                    <div id="heroes-container"
+                        class="flex gap-6 overflow-x-auto snap-x snap-mandatory no-scrollbar scroll-smooth pt-4 pb-8 px-4 h-full items-center">
+                        <!-- Tatko Svetul -->
+                        <div data-hero-id="tatko_svetul"
+                            class="min-w-[75%] sm:min-w-[45%] lg:min-w-[260px] snap-center hero-card p-6 rounded-3xl flex flex-col items-center text-center cursor-pointer group transition-all duration-500 border border-white/5 hover:border-gold/20">
+                            <div
+                                class="w-full aspect-[4/5] rounded-2xl overflow-hidden mb-5 hero-card-img-container relative bg-night-300/20">
+                                <img src="assets/tatko_svetul.webp" alt="Татко Светул" loading="lazy" decoding="async"
+                                    class="object-contain scale-[1.2] group-hover:scale-[1.3] w-full h-full transition-transform duration-500">
+                            </div>
+                            <h3 class="font-serif text-2xl text-cream group-hover:text-gold transition-colors">Татко
+                                Светул</h3>
+                            <p class="text-xs mt-2 text-gold/80 font-bold uppercase tracking-widest">Пазител на тайните
+                            </p>
+                        </div>
+                        <!-- Mama Siqina -->
+                        <div data-hero-id="mama_siqina"
+                            class="min-w-[75%] sm:min-w-[45%] lg:min-w-[260px] snap-center hero-card p-6 rounded-3xl flex flex-col items-center text-center cursor-pointer group transition-all duration-500 border border-white/5 hover:border-gold/20">
+                            <div
+                                class="w-full aspect-[4/5] rounded-2xl overflow-hidden mb-5 hero-card-img-container relative bg-night-300/20">
+                                <img src="assets/mama_siqina.webp" alt="Мама Сияйна" loading="lazy" decoding="async"
+                                    class="object-contain scale-[1.2] group-hover:scale-[1.3] w-full h-full transition-transform duration-500">
+                            </div>
+                            <h3 class="font-serif text-2xl text-cream group-hover:text-gold transition-colors">Мама
+                                Сияйна</h3>
+                            <p class="text-xs mt-2 text-gold/80 font-bold uppercase tracking-widest">Разказвач на
+                                приказки</p>
+                        </div>
+                        <!-- Svetlozara -->
+                        <div data-hero-id="sestrichkata_blqsuchka"
+                            class="min-w-[75%] sm:min-w-[45%] lg:min-w-[260px] snap-center hero-card p-6 rounded-3xl flex flex-col items-center text-center cursor-pointer group transition-all duration-500 border border-white/5 hover:border-gold/20">
+                            <div
+                                class="w-full aspect-[4/5] rounded-2xl overflow-hidden mb-5 hero-card-img-container relative bg-night-300/20">
+                                <img src="assets/sestrichkata_blqsuchka.webp" alt="Сестричката Блясъчка" loading="lazy"
+                                    decoding="async"
+                                    class="object-contain scale-[1.18] translate-x-3 group-hover:scale-[1.28] w-full h-full transition-transform duration-500">
+                            </div>
+                            <h3 class="font-serif text-2xl text-cream group-hover:text-gold transition-colors">
+                                Блясъчка</h3>
+                            <p class="text-xs mt-2 text-gold/80 font-bold uppercase tracking-widest">Веселата искра</p>
+                        </div>
+                        <!-- Baba Zvezdica -->
+                        <div data-hero-id="baba_zvezdica"
+                            class="min-w-[75%] sm:min-w-[45%] lg:min-w-[260px] snap-center hero-card p-6 rounded-3xl flex flex-col items-center text-center cursor-pointer group transition-all duration-500 border border-white/5 hover:border-gold/20">
+                            <div
+                                class="w-full aspect-[4/5] rounded-2xl overflow-hidden mb-5 hero-card-img-container relative bg-night-300/20">
+                                <img src="assets/baba.zvezdica.webp" alt="Баба Звездица" loading="lazy" decoding="async"
+                                    class="object-contain scale-[1.12] group-hover:scale-[1.22] w-full h-full transition-transform duration-500">
+                            </div>
+                            <h3 class="font-serif text-2xl text-cream group-hover:text-gold transition-colors">Баба
+                                Звездица</h3>
+                            <p class="text-xs mt-2 text-gold/80 font-bold uppercase tracking-widest">Мъдрата звезда</p>
+                        </div>
+                        <!-- Dyado Siyan -->
+                        <div data-hero-id="dqdo_siqn"
+                            class="min-w-[75%] sm:min-w-[45%] lg:min-w-[260px] snap-center hero-card p-6 rounded-3xl flex flex-col items-center text-center cursor-pointer group transition-all duration-500 border border-white/5 hover:border-gold/20">
+                            <div
+                                class="w-full aspect-[4/5] rounded-2xl overflow-hidden mb-5 hero-card-img-container relative bg-night-300/20">
+                                <img src="assets/dqdo_siqn.webp" alt="Дядо Сиян" loading="lazy" decoding="async"
+                                    class="object-contain scale-[1.12] group-hover:scale-[1.22] w-full h-full transition-transform duration-500">
+                            </div>
+                            <h3 class="font-serif text-2xl text-cream group-hover:text-gold transition-colors">Дядо Сиян
+                            </h3>
+                            <p class="text-xs mt-2 text-gold/80 font-bold uppercase tracking-widest">Главният пазител
+                            </p>
+                        </div>
+                        <!-- Brumbura Brum -->
+                        <div data-hero-id="brumbura_brum"
+                            class="min-w-[75%] sm:min-w-[45%] lg:min-w-[260px] snap-center hero-card p-6 rounded-3xl flex flex-col items-center text-center cursor-pointer group transition-all duration-500 border border-white/5 hover:border-gold/20">
+                            <div
+                                class="w-full aspect-[4/5] rounded-2xl overflow-hidden mb-5 hero-card-img-container relative bg-night-300/20">
+                                <img src="assets/brumbura_brum.webp" alt="Бръмбъра Бръм" loading="lazy" decoding="async"
+                                    class="object-contain scale-[1.15] translate-x-4 group-hover:scale-[1.25] w-full h-full transition-transform duration-500">
+                            </div>
+                            <h3 class="font-serif text-2xl text-cream group-hover:text-gold transition-colors">Бръмбъра
+                                Бръм</h3>
+                            <p class="text-xs mt-2 text-gold/80 font-bold uppercase tracking-widest">Любопитният
+                                откривател</p>
+                        </div>
+                        <!-- Shturecut Zvunko -->
+                        <div data-hero-id="shturecut_zvunko"
+                            class="min-w-[75%] sm:min-w-[45%] lg:min-w-[260px] snap-center hero-card p-6 rounded-3xl flex flex-col items-center text-center cursor-pointer group transition-all duration-500 border border-white/5 hover:border-gold/20">
+                            <div
+                                class="w-full aspect-[4/5] rounded-2xl overflow-hidden mb-5 hero-card-img-container relative bg-night-300/20">
+                                <img src="assets/shturecut_zvunko.webp" alt="Щурецът Звънко" loading="lazy"
+                                    decoding="async"
+                                    class="object-contain scale-[1.15] w-full h-full group-hover:scale-[1.25] transition-transform duration-500">
+                            </div>
+                            <h3
+                                class="font-serif text-xl sm:text-2xl text-cream group-hover:text-gold transition-colors whitespace-nowrap">
+                                Щурецът Звънко</h3>
+                            <p
+                                class="text-[10px] sm:text-xs mt-2 text-gold/80 font-bold uppercase tracking-widest whitespace-nowrap">
+                                Омагьосващият музикант</p>
+                        </div>
+                        <!-- Payaka Nishko -->
+                        <div data-hero-id="paqka_nishko"
+                            class="min-w-[75%] sm:min-w-[45%] lg:min-w-[260px] snap-center hero-card p-6 rounded-3xl flex flex-col items-center text-center cursor-pointer group transition-all duration-500 border border-white/5 hover:border-gold/20">
+                            <div
+                                class="w-full aspect-[4/5] rounded-2xl overflow-hidden mb-5 hero-card-img-container relative bg-night-300/20">
+                                <img src="assets/paqka_nishko.webp" alt="Паякът Нишко" loading="lazy" decoding="async"
+                                    class="object-contain scale-[1.1] group-hover:scale-[1.2] w-full h-full transition-transform duration-500">
+                            </div>
+                            <h3 class="font-serif text-2xl text-cream group-hover:text-gold transition-colors">Паякът
+                                Нишко</h3>
+                            <p class="text-xs mt-2 text-gold/80 font-bold uppercase tracking-widest">Майстор на мрежите
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Future Friends Teaser (Centered) -->
+            <div class="max-w-7xl mx-auto px-6 mt-8">
+                <div class="text-center">
+                    <p
+                        class="text-night-200/70 text-sm font-serif italic md:not-italic md:font-sans md:uppercase md:tracking-widest md:font-bold md:text-xs md:text-night-200/60 leading-relaxed max-w-2xl mx-auto">
+                        Светулчо е първият приятел от Писма за деца — но не и последният.<br class="hidden sm:block">
+                        Всеки следващ ще носи нова тема, нов свят, ново приключение.
+                    </p>
+                </div>
+            </div>
+    </section>
+
+    <!-- Testimonials Section -->
+    <section id="testimonials" class="py-16 relative z-10 overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6">
+            <div class="text-center mb-12" data-aos="fade-up">
+                <span class="text-gold uppercase tracking-widest text-sm font-bold subtitle-shadow">Отзиви</span>
+                <h2 class="text-3xl md:text-4xl font-serif font-bold text-[#348888] mt-2">Разкази от Вълшебната гора
+                </h2>
+                <p class="text-night-200 mt-4 max-w-2xl mx-auto italic">Споделено от родители, чиито деца вече откриха
+                    магията в своята пощенска кутия.</p>
+            </div>
+
+            <div class="relative">
+                <!-- Testimonials Scroll Buttons (Hidden on Desktop) -->
+                <button id="testimonial-scroll-left"
+                    class="absolute left-0 top-1/2 -translate-y-1/2 z-20 bg-black/50 hero-scroll-btn rounded-full text-gold border border-gold/30 backdrop-blur-sm hidden opacity-0 transition-opacity cursor-none-target md:hidden"
+                    aria-label="Предишен">
+                    <i data-lucide="chevron-left" class="w-6 h-6"></i>
+                </button>
+                <button id="testimonial-scroll-right"
+                    class="absolute right-0 top-1/2 -translate-y-1/2 z-20 bg-black/50 hero-scroll-btn rounded-full text-gold border border-gold/30 backdrop-blur-sm transition-opacity cursor-none-target md:hidden"
+                    aria-label="Следващ">
+                    <i data-lucide="chevron-right" class="w-6 h-6"></i>
+                </button>
+
+                <div id="testimonials-container"
+                    class="flex md:grid md:grid-cols-3 gap-8 overflow-x-auto md:overflow-x-visible snap-x snap-mandatory no-scrollbar scroll-smooth pb-8">
+                    <!-- Testimonial 1 -->
+                    <div class="testimonial-card min-w-[85%] sm:min-w-[45%] md:min-w-0 snap-center p-8 rounded-[2rem] flex flex-col items-center text-center group"
+                        data-aos="fade-up" data-aos-delay="0">
+                        <div
+                            class="w-16 h-16 rounded-2xl bg-gold/10 flex items-center justify-center mb-6 border border-gold/20 transform group-hover:rotate-6 transition-transform">
+                            <i data-lucide="quote" class="w-8 h-8 text-gold"></i>
+                        </div>
+                        <p class="text-night-300 italic text-[15px] leading-relaxed mb-8 flex-grow">
+                            "Синът ми всеки ден проверяваше кутията. Когато писмото най-накрая пристигна, очите му
+                            грейнаха по начин, който не бях виждала отдавна. Знанието е поднесено толкова красиво!"
+                        </p>
+                        <div class="flex flex-col items-center border-t border-gold/10 pt-6 w-full">
+                            <div class="flex gap-1 mb-2">
+                                <i data-lucide="star" class="w-3 h-3 text-gold fill-gold"></i>
+                                <i data-lucide="star" class="w-3 h-3 text-gold fill-gold"></i>
+                                <i data-lucide="star" class="w-3 h-3 text-gold fill-gold"></i>
+                                <i data-lucide="star" class="w-3 h-3 text-gold fill-gold"></i>
+                                <i data-lucide="star" class="w-3 h-3 text-gold fill-gold"></i>
+                            </div>
+                            <span class="font-bold text-night-300">Мария С.</span>
+                            <span class="text-[10px] uppercase tracking-wider text-gold-dark font-black mt-1">Майка на
+                                6г. Калоян</span>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 2 -->
+                    <div class="testimonial-card min-w-[85%] sm:min-w-[45%] md:min-w-0 snap-center p-8 rounded-[2rem] flex flex-col items-center text-center group"
+                        data-aos="fade-up" data-aos-delay="100">
+                        <div
+                            class="w-16 h-16 rounded-2xl bg-gold/10 flex items-center justify-center mb-6 border border-gold/20 transform group-hover:-rotate-6 transition-transform">
+                            <i data-lucide="sparkles" class="w-8 h-8 text-gold"></i>
+                        </div>
+                        <p class="text-night-300 italic text-[15px] leading-relaxed mb-8 flex-grow">
+                            "В свят на екрани, това е глътка свеж въздух. Дъщеря ми дори си направи 'вълшебен кът',
+                            където пази всички писма и рисува отговори на Светулчо. Прекрасна инициатива!"
+                        </p>
+                        <div class="flex flex-col items-center border-t border-gold/10 pt-6 w-full">
+                            <div class="flex gap-1 mb-2">
+                                <i data-lucide="star" class="w-3 h-3 text-gold fill-gold"></i>
+                                <i data-lucide="star" class="w-3 h-3 text-gold fill-gold"></i>
+                                <i data-lucide="star" class="w-3 h-3 text-gold fill-gold"></i>
+                                <i data-lucide="star" class="w-3 h-3 text-gold fill-gold"></i>
+                                <i data-lucide="star" class="w-3 h-3 text-gold fill-gold"></i>
+                            </div>
+                            <span class="font-bold text-night-300">Елена П.</span>
+                            <span class="text-[10px] uppercase tracking-wider text-gold-dark font-black mt-1">Майка на
+                                8г. Рая</span>
+                        </div>
+                    </div>
+
+                    <!-- Testimonial 3 -->
+                    <div class="testimonial-card min-w-[85%] sm:min-w-[45%] md:min-w-0 snap-center p-8 rounded-[2rem] flex flex-col items-center text-center group"
+                        data-aos="fade-up" data-aos-delay="200">
+                        <div
+                            class="w-16 h-16 rounded-2xl bg-gold/10 flex items-center justify-center mb-6 border border-gold/20 transform group-hover:rotate-6 transition-transform">
+                            <i data-lucide="heart" class="w-8 h-8 text-gold"></i>
+                        </div>
+                        <p class="text-night-300 italic text-[15px] leading-relaxed mb-8 flex-grow">
+                            "Най-накрая нещо смислено! Поръчвал съм от Анна Патладжана и от Мишчо, ама не стават за
+                            нищо! Боклуци!
+                            "
+                        </p>
+                        <div class="flex flex-col items-center border-t border-gold/10 pt-6 w-full">
+                            <div class="flex gap-1 mb-2">
+                                <i data-lucide="star" class="w-3 h-3 text-gold fill-gold"></i>
+                                <i data-lucide="star" class="w-3 h-3 text-gold fill-gold"></i>
+                                <i data-lucide="star" class="w-3 h-3 text-gold fill-gold"></i>
+                                <i data-lucide="star" class="w-3 h-3 text-gold fill-gold"></i>
+                                <i data-lucide="star" class="w-3 h-3 text-gold fill-gold"></i>
+                            </div>
+                            <span class="font-bold text-night-300">Божидар Л.</span>
+                            <span class="text-[10px] uppercase tracking-wider text-gold-dark font-black mt-1">Татко на
+                                12г. Никола</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ Section -->
+    <section class="py-16 relative z-10" id="faq">
+        <div class="container mx-auto px-[5vw] max-w-4xl">
+            <h2 class="text-3xl md:text-4xl font-serif font-semibold text-center mb-10 text-[#348888]"
+                data-aos="fade-up">Често задавани въпроси</h2>
+            <div class="space-y-4">
+
+                <!-- 1 -->
+                <div data-aos="fade-up" class="faq-item faq-card rounded-2xl p-1 transition-colors" data-open="false">
+                    <button
+                        class="faq-btn w-full flex justify-between items-center p-5 text-left text-lg font-medium focus:outline-none">
+                        <span>Какво представляват писмата?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content grid grid-rows-[0fr] transition-all duration-300 overflow-hidden"
+                        style="grid-template-rows: 0fr;">
+                        <div class="min-h-0">
+                            <div class="p-5 pt-0 faq-content-text leading-relaxed mt-2">Писма за деца не са просто истории — те са приятелство. Всеки месец Вашето дете получава лично писмо от своя нов приятел — герой, който го пита за мнението му, споделя тайни и го насърчава да изследва света около себе си. Вярваме в ученето през преживяване — знанието пристига като история, не като урок.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 2 -->
+                <div data-aos="fade-up" class="faq-item faq-card rounded-2xl p-1 transition-colors" data-open="false">
+                    <button
+                        class="faq-btn w-full flex justify-between items-center p-5 text-left text-lg font-medium focus:outline-none">
+                        <span>Писмото наистина ли е персонализирано за моето дете?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content grid grid-rows-[0fr] transition-all duration-300 overflow-hidden"
+                        style="grid-template-rows: 0fr;">
+                        <div class="min-h-0">
+                            <div class="p-5 pt-0 faq-content-text leading-relaxed mt-2">Приятелят познава детето лично - името, възрастта, града и семейството му. Всяко писмо е единствено по рода си.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 3 -->
+                <div data-aos="fade-up" class="faq-item faq-card rounded-2xl p-1 transition-colors" data-open="false">
+                    <button
+                        class="faq-btn w-full flex justify-between items-center p-5 text-left text-lg font-medium focus:outline-none">
+                        <span>За кои възрасти са подходящи?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content grid grid-rows-[0fr] transition-all duration-300 overflow-hidden"
+                        style="grid-template-rows: 0fr;">
+                        <div class="min-h-0">
+                            <div class="p-5 pt-0 faq-content-text leading-relaxed mt-2">Писмата са вълнуващи за деца от 4 до 10 години, разделени в две групи:
+                                <br><br>
+                                <strong>„Магическо начало" (4–6 г.)</strong> — визуални мисии, оцветяване и задачи за фината моторика.
+                                <br><br>
+                                <strong>„Млади изследователи" (7–10 г.)</strong> — по-сложни загадки, интересни факти и въпроси, които стимулират детето само да състави отговор.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 4 -->
+                <div data-aos="fade-up" class="faq-item faq-card rounded-2xl p-1 transition-colors" data-open="false">
+                    <button
+                        class="faq-btn w-full flex justify-between items-center p-5 text-left text-lg font-medium focus:outline-none">
+                        <span>Каква е разликата между двете възрастови групи?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content grid grid-rows-[0fr] transition-all duration-300 overflow-hidden"
+                        style="grid-template-rows: 0fr;">
+                        <div class="min-h-0">
+                            <div class="p-5 pt-0 faq-content-text leading-relaxed mt-2">При по-малките фокусът е върху играта и творчеството — ако детето още не пише, може да нарисува отговора си или да го разкаже, а вие да го запишете. При по-големите включваме по-сложни загадки и въпроси, които изискват самостоятелно мислене и писане.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 5 -->
+                <div data-aos="fade-up" class="faq-item faq-card rounded-2xl p-1 transition-colors" data-open="false">
+                    <button
+                        class="faq-btn w-full flex justify-between items-center p-5 text-left text-lg font-medium focus:outline-none">
+                        <span>Кога и как пристига писмото?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content grid grid-rows-[0fr] transition-all duration-300 overflow-hidden"
+                        style="grid-template-rows: 0fr;">
+                        <div class="min-h-0">
+                            <div class="p-5 pt-0 faq-content-text leading-relaxed mt-2">Всяко писмо се подготвя лично, затова работим в месечни цикли. При поръчка до 25-то число:
+                                <br><br>
+                                📬 <strong>Хартиено</strong> — между 5-то и 10-то число на следващия месец, чрез BoxNow автомат или Еконт/Спиди до автомат, офис или адрес.
+                                <br><br>
+                                💻 <strong>Дигитално</strong> — между 3-то и 7-мо число на следващия месец, достъпно в профила за четене онлайн или разпечатване. Ще получите имейл в момента, в който е готово.
+                                <br><br>
+                                <em>Поръчки след 25-то число влизат в следващия цикъл.</em>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 6 -->
+                <div data-aos="fade-up" class="faq-item faq-card rounded-2xl p-1 transition-colors" data-open="false">
+                    <button
+                        class="faq-btn w-full flex justify-between items-center p-5 text-left text-lg font-medium focus:outline-none">
+                        <span>Мога ли да поръчам с наложен платеж?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content grid grid-rows-[0fr] transition-all duration-300 overflow-hidden"
+                        style="grid-template-rows: 0fr;">
+                        <div class="min-h-0">
+                            <div class="p-5 pt-0 faq-content-text leading-relaxed mt-2">Поръчките се заплащат предварително, тъй като всяко писмо се подготвя специално за Вашето дете от момента на поръчката. В момента не предлагаме наложен платеж.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 7 -->
+                <div data-aos="fade-up" class="faq-item faq-card rounded-2xl p-1 transition-colors" data-open="false">
+                    <button
+                        class="faq-btn w-full flex justify-between items-center p-5 text-left text-lg font-medium focus:outline-none">
+                        <span>Може ли писмото да е за две деца или цял клас?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content grid grid-rows-[0fr] transition-all duration-300 overflow-hidden"
+                        style="grid-template-rows: 0fr;">
+                        <div class="min-h-0">
+                            <div class="p-5 pt-0 faq-content-text leading-relaxed mt-2">Разбира се — при поръчката посочете как желаете да бъде адресирано писмото. Важно: в плика се съдържа един комплект материали. Ако децата са в различни възрастови групи или искате всяко да има свой архив, препоръчваме отделни абонаменти.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 8 -->
+                <div data-aos="fade-up" class="faq-item faq-card rounded-2xl p-1 transition-colors" data-open="false">
+                    <button
+                        class="faq-btn w-full flex justify-between items-center p-5 text-left text-lg font-medium focus:outline-none">
+                        <span>Има ли дългосрочно обвързване?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content grid grid-rows-[0fr] transition-all duration-300 overflow-hidden"
+                        style="grid-template-rows: 0fr;">
+                        <div class="min-h-0">
+                            <div class="p-5 pt-0 faq-content-text leading-relaxed mt-2">Никакво. Без скрити такси, без автоматично подновяване. Ако решите да прекратите, пишете ни на [имейл] и няма да бъдат изпращани повече писма след текущия период. Нашето семейство винаги ще остане отворено, ако решите да се върнете.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 9 -->
+                <div data-aos="fade-up" class="faq-item faq-card rounded-2xl p-1 transition-colors" data-open="false">
+                    <button
+                        class="faq-btn w-full flex justify-between items-center p-5 text-left text-lg font-medium focus:outline-none">
+                        <span>Мога ли да купя абонамент като подарък?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content grid grid-rows-[0fr] transition-all duration-300 overflow-hidden"
+                        style="grid-template-rows: 0fr;">
+                        <div class="min-h-0">
+                            <div class="p-5 pt-0 faq-content-text leading-relaxed mt-2">Да — и това е един от най-вълнуващите начини да зарадвате дете. За рожден ден, именен ден, Коледа или просто така. При поръчката изберете опцията „Купи като подарък".</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 10 -->
+                <div data-aos="fade-up" class="faq-item faq-card rounded-2xl p-1 transition-colors" data-open="false">
+                    <button
+                        class="faq-btn w-full flex justify-between items-center p-5 text-left text-lg font-medium focus:outline-none">
+                        <span>Изпращате ли в чужбина?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content grid grid-rows-[0fr] transition-all duration-300 overflow-hidden"
+                        style="grid-template-rows: 0fr;">
+                        <div class="min-h-0">
+                            <div class="p-5 pt-0 faq-content-text leading-relaxed mt-2">В момента доставяме на територията на България. Ако живеете в чужбина, свържете се с нас на [имейл] и ще намерим решение заедно. Дигиталното писмо е достъпно навсякъде по света без допълнителни разходи.</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 11 -->
+                <div data-aos="fade-up" class="faq-item faq-card rounded-2xl p-1 transition-colors" data-open="false">
+                    <button
+                        class="faq-btn w-full flex justify-between items-center p-5 text-left text-lg font-medium focus:outline-none">
+                        <span>Защо родителите избират Писма за деца?</span>
+                        <i data-lucide="chevron-down" class="w-5 h-5 transition-transform duration-300"></i>
+                    </button>
+                    <div class="faq-content grid grid-rows-[0fr] transition-all duration-300 overflow-hidden"
+                        style="grid-template-rows: 0fr;">
+                        <div class="min-h-0">
+                            <div class="p-5 pt-0 faq-content-text leading-relaxed mt-2">Спомняте ли си трепета от истински плик в пощенската кутия, адресиран лично до вас? Онова вълнение, докато разгръщате листа хартия? Точно това преживяване искаме да подарим на вашето дете — далеч от екраните, близо до въображението. За много семейства писмото се превръща в най-чакания момент от месеца.</div>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="bg-night-300 py-12 border-t border-white/5 relative z-10">
+        <div class="container mx-auto px-[5vw] flex flex-col md:flex-row justify-between items-center gap-6">
+            <div class="text-slate-200 text-sm">&copy; 2026 Писмата на Светулката. Всички права запазени.</div>
+            <div class="flex gap-6 text-sm">
+                <a href="terms.html" class="text-slate-200 hover:text-cream transition-colors">Условия за ползване</a>
+                <a href="privacy.html" class="text-slate-200 hover:text-cream transition-colors">Политика за
+                    поверителност</a>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Auth Modal -->
+    <div id="auth-modal"
+        class="fixed inset-0 z-[100] hidden opacity-0 transition-opacity flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-night-300/90 backdrop-blur-md" id="auth-modal-overlay"></div>
+        <div class="relative w-full max-w-2xl bg-night-200 border border-gold/20 rounded-3xl shadow-2xl p-6 sm:p-8 [@media(min-height:800px)]:sm:p-12 transform scale-95 transition-all max-h-[95vh] overflow-y-auto custom-scrollbar"
+            id="auth-modal-content">
+            <button id="close-auth-modal"
+                class="absolute top-4 right-4 text-slate-400 hover:text-gold transition-colors"><i data-lucide="x"
+                    class="w-6 h-6"></i></button>
+            <div class="text-center mb-3 [@media(min-height:800px)]:mb-8">
+                <h3 id="auth-modal-title" class="text-2xl sm:text-3xl font-serif font-bold text-cream">Добре дошли в
+                    Писма за деца</h3>
+                <p id="auth-modal-desc"
+                    class="text-slate-400 text-xs [@media(min-height:800px)]:text-sm mt-1 [@media(min-height:800px)]:mt-3">
+                    Влезте, за да отключите магията.</p>
+            </div>
+            <div id="auth-error"
+                class="hidden text-rose-400 text-sm mb-4 text-center bg-rose-500/10 py-2.5 px-3 rounded-xl border border-rose-500/20 font-medium">
+            </div>
+            <form id="auth-form" class="space-y-3 [@media(min-height:800px)]:space-y-6"
+                onsubmit="handleAuthSubmit(event)">
+                <button type="button" id="google-signin-btn"
+                    class="w-full py-2 [@media(min-height:800px)]:py-3.5 bg-white/5 border border-white/10 text-cream font-medium rounded-xl hover:bg-white/10 transition-all flex justify-center items-center gap-3">
+                    <img src="https://www.svgrepo.com/show/475656/google-color.svg" alt="Google" class="w-5 h-5">
+                    <span id="auth-google-text">Вход с Google</span>
+                </button>
+                <div class="flex items-center gap-4 py-1 [@media(min-height:800px)]:py-2">
+                    <div class="h-px bg-white/10 flex-1"></div>
+                    <span class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">или</span>
+                    <div class="h-px bg-white/10 flex-1"></div>
+                </div>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 [@media(min-height:800px)]:gap-4">
+                    <div id="wrapper-fullname" class="hidden">
+                        <label
+                            class="block text-xs [@media(min-height:800px)]:text-sm text-cream font-medium mb-1 [@media(min-height:800px)]:mb-1.5 ml-1">Име
+                            и Фамилия</label>
+                        <input type="text" id="auth-fullname" placeholder="напр. Иван Иванов"
+                            class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2 [@media(min-height:800px)]:py-3.5 text-cream placeholder-slate-500 focus:outline-none focus:border-gold/50 transition-all text-sm [@media(min-height:800px)]:text-base">
+                    </div>
+                    <div id="wrapper-phone" class="hidden">
+                        <label
+                            class="block text-xs [@media(min-height:800px)]:text-sm text-cream font-medium mb-1 [@media(min-height:800px)]:mb-1.5 ml-1">Телефон</label>
+                        <input type="tel" id="auth-phone" placeholder="напр. 0888 123 456"
+                            class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2 [@media(min-height:800px)]:py-3.5 text-cream placeholder-slate-500 focus:outline-none focus:border-gold/50 transition-all text-sm [@media(min-height:800px)]:text-base">
+                    </div>
+                    <div id="wrapper-email">
+                        <label
+                            class="block text-xs [@media(min-height:800px)]:text-sm text-cream font-medium mb-1 [@media(min-height:800px)]:mb-1.5 ml-1">Имейл</label>
+                        <input type="email" id="auth-email" required placeholder="example@mail.com"
+                            class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2 [@media(min-height:800px)]:py-3.5 text-cream placeholder-slate-500 focus:outline-none focus:border-gold/50 transition-all text-sm [@media(min-height:800px)]:text-base">
+                    </div>
+                    <div id="wrapper-password" class="relative">
+                        <label
+                            class="block text-xs [@media(min-height:800px)]:text-sm text-cream font-medium mb-1 [@media(min-height:800px)]:mb-1.5 ml-1">Парола</label>
+                        <input type="password" id="auth-password" required placeholder="Въведете парола"
+                            class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2 [@media(min-height:800px)]:py-3.5 text-cream placeholder-slate-500 focus:outline-none focus:border-gold/50 transition-all pr-12 text-sm [@media(min-height:800px)]:text-base">
+                        <button type="button" data-password-target="auth-password" data-password-eye="auth-password-eye"
+                            class="password-toggle-btn absolute right-3 bottom-[8px] [@media(min-height:800px)]:bottom-[14px] text-gold/60 hover:text-gold transition-colors"><i
+                                data-lucide="eye" id="auth-password-eye"
+                                class="w-4 h-4 [@media(min-height:800px)]:w-5 [@media(min-height:800px)]:h-5"></i></button>
+                    </div>
+                    <div id="wrapper-password-confirm" class="hidden relative">
+                        <label
+                            class="block text-xs [@media(min-height:800px)]:text-sm text-cream font-medium mb-1 [@media(min-height:800px)]:mb-1.5 ml-1">Повтори
+                            парола</label>
+                        <input type="password" id="auth-password-confirm" placeholder="Повторете паролата"
+                            class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-2 [@media(min-height:800px)]:py-3.5 text-cream placeholder-slate-500 focus:outline-none focus:border-gold/50 transition-all pr-12 text-sm [@media(min-height:800px)]:text-base">
+                        <button type="button" data-password-target="auth-password-confirm"
+                            data-password-eye="auth-password-confirm-eye"
+                            class="password-toggle-btn absolute right-3 bottom-[8px] [@media(min-height:800px)]:bottom-[14px] text-gold/60 hover:text-gold transition-colors"><i
+                                data-lucide="eye" id="auth-password-confirm-eye"
+                                class="w-4 h-4 [@media(min-height:800px)]:w-5 [@media(min-height:800px)]:h-5"></i></button>
+                    </div>
+                </div>
+                <div id="wrapper-forgot-password" class="text-right">
+                    <button type="button" id="forgot-password-btn"
+                        class="text-xs [@media(min-height:800px)]:text-sm text-cream hover:text-gold transition-colors font-bold border-b border-cream/20 hover:border-gold/40 pb-0.5">Забравена
+                        парола?</button>
+                </div>
+                <div id="wrapper-terms"
+                    class="hidden flex items-start gap-3 p-3 [@media(min-height:800px)]:p-4 bg-white/5 rounded-xl border border-white/10">
+                    <input type="checkbox" id="auth-terms"
+                        class="mt-1 w-4 h-4 rounded border-white/20 bg-white/5 text-gold focus:ring-gold focus:ring-offset-0 cursor-pointer">
+                    <label for="auth-terms"
+                        class="text-[10px] [@media(min-height:800px)]:text-xs text-slate-300 cursor-pointer leading-tight [@media(min-height:800px)]:leading-normal">
+                        Съгласен съм с <a href="terms.html" target="_blank"
+                            class="text-gold hover:underline">Условията</a> и <a href="privacy.html" target="_blank"
+                            class="text-gold hover:underline">Политиката</a>.
+                    </label>
+                </div>
+                <button type="submit" id="auth-submit-btn"
+                    class="w-full py-2.5 [@media(min-height:800px)]:py-4 bg-gold text-night-300 font-bold rounded-xl hover:bg-yellow-400 transition-all flex justify-center items-center h-[42px] [@media(min-height:800px)]:h-[54px] relative overflow-hidden mt-1 [@media(min-height:800px)]:mt-2">
+                    <span id="auth-submit-text">Вход</span>
+                    <i data-lucide="loader-2" id="auth-loading" class="w-5 h-5 animate-spin absolute hidden"></i>
+                </button>
+                <div class="mt-3 [@media(min-height:800px)]:mt-6 text-center text-sm text-slate-400">
+                    <span id="auth-toggle-text">Нямате профил?</span>
+                    <button type="button" class="text-gold hover:underline ml-1 font-bold"
+                        id="auth-toggle-btn">Регистрация</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Hero Story Modal -->
+    <div id="hero-modal"
+        class="fixed inset-0 z-[100] hidden opacity-0 transition-opacity flex items-center justify-center p-4">
+        <div class="absolute inset-0 bg-night-300/90 backdrop-blur-sm" id="hero-modal-overlay"></div>
+        <div class="relative w-full max-w-2xl bg-night-200 border border-gold/20 rounded-3xl p-8 transform scale-95 transition-all flex flex-col max-h-[90vh]"
+            id="hero-modal-content">
+            <button id="close-hero-modal" class="absolute top-4 right-4 text-slate-400 hover:text-gold"><i
+                    data-lucide="x" class="w-6 h-6"></i></button>
+            <div class="text-center overflow-y-auto custom-scrollbar pr-2">
+                <div
+                    class="w-24 h-24 mx-auto rounded-full border-2 border-gold/30 overflow-hidden mb-6 shadow-lg shadow-gold/10">
+                    <img id="modal-img" src="" alt="" class="w-full h-full object-cover">
+                </div>
+                <h3 id="modal-title" class="text-2xl sm:text-3xl font-serif font-bold text-gold mb-4"></h3>
+                <p id="modal-story"
+                    class="text-slate-300 leading-relaxed italic whitespace-pre-line text-left md:text-center"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- GDPR Cookie Consent Banner -->
+    <div id="cookie-banner"
+        class="fixed bottom-0 left-0 right-0 z-50 transform translate-y-full transition-transform duration-500 ease-out">
+        <div class="glass-panel border-t border-white/10 shadow-2xl">
+            <div class="container mx-auto px-[5vw] py-6 flex flex-col md:flex-row items-center justify-between gap-6">
+                <div class="flex-1 text-center md:text-left">
+                    <h3
+                        class="text-lg font-serif font-bold text-night-300 mb-2 flex items-center justify-center md:justify-start gap-2">
+                        🍪 Светулката обича бисквитки!</h3>
+                    <p class="text-night-200 text-sm">Използваме бисквитки, за да направим вашето преживяване вълшебно!
+                        <a href="privacy.html" class="text-gold hover:underline ml-1">Политика</a>
+                    </p>
+                </div>
+                <div class="flex gap-3">
+                    <button data-cookie-type="all"
+                        class="px-6 py-3 bg-gold text-night-300 font-bold rounded-xl hover:scale-105 transition-all">Приемам
+                        Всички</button>
+                    <button data-cookie-type="necessary"
+                        class="px-6 py-3 border border-night-300/20 text-night-300 font-medium rounded-xl hover:bg-night-300/5 transition-all">Само
+                        Задължителни</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Messenger Chat Button -->
+    <a href="https://m.me/YOUR_PAGE_NAME" target="_blank"
+        class="fixed bottom-6 right-6 z-[100] hover:scale-110 transition-all animate-bounce-slow flex items-center group">
+        <div
+            class="absolute right-full mr-4 bg-white text-gray-800 px-4 py-2 rounded-xl text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-lg pointer-events-none">
+            Пишете ни</div>
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="w-[60px] h-[60px] drop-shadow-xl">
+            <defs>
+                <linearGradient id="messenger-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#00C6FF" />
+                    <stop offset="100%" style="stop-color:#0078FF" />
+                </linearGradient>
+            </defs>
+            <path fill="url(#messenger-grad)"
+                d="M256 0C114.6 0 0 106.1 0 237c0 70 36.5 132.5 94.2 175.3v93.2l85.9-47.2c24 6.7 49.5 10.4 75.9 10.4 141.4 0 256-106.1 256-237S397.4 0 256 0z" />
+            <path fill="#ffffff" d="M278 317l-63-67-122 67 134-143 63 67 122-67-134 143z" />
+        </svg>
+    </a>
+
+    <!-- Page Loader -->
+    <div id="page-loader"
+        class="fixed inset-0 bg-night-300 z-[9999] flex items-center justify-center transition-opacity duration-500">
+        <div class="animate-spin rounded-full h-20 w-20 border-t-4 border-gold"></div>
+    </div>
+
+    <!-- External Scripts -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js" defer></script>
+    <script src="script.js" defer></script>
+</body>
+
+</html>

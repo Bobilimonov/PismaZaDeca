@@ -1,0 +1,1176 @@
+<!DOCTYPE html>
+<html lang="bg" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+
+    <!-- Critical CSS - loads immediately -->
+    <style>
+        /* Prevent FOUC (Flash of Unstyled Content) */
+        body {
+            background-color: #050b1a;
+            color: #f8f5f0;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", system-ui, sans-serif;
+        }
+
+        /* Critical layout */
+        .min-h-screen {
+            min-height: 100vh;
+        }
+
+        .fixed {
+            position: fixed;
+        }
+
+        .relative {
+            position: relative;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Prevent layout shift */
+        nav {
+            height: 72px;
+        }
+    </style>
+    <title>Поръчай Магия | Писмата на Светулката</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Supabase Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- BoxNow Widget Script -->
+    <script src="https://widget.boxnow.bg/widget.js"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Fraunces"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        night: {
+                            100: 'var(--color-night-100)',
+                            200: 'var(--color-night-200)',
+                            300: 'var(--color-night-300)',
+                        },
+                        gold: 'var(--color-gold)',
+                        cream: 'var(--color-cream)',
+                    },
+                    backgroundImage: {
+                        'mesh-gradient': 'radial-gradient(at 0% 0%, hsla(253,16%,7%,1) 0, transparent 50%), radial-gradient(at 50% 0%, hsla(225,39%,30%,1) 0, transparent 50%), radial-gradient(at 100% 0%, hsla(339,49%,30%,1) 0, transparent 50%)',
+                    },
+                    animation: {
+                        'float-slow': 'float 8s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: 0.6, transform: 'scale(1)' },
+                            '50%': { opacity: 1, transform: 'scale(1.1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style type="text/tailwindcss">
+        @layer utilities {
+            :root {
+                --color-gold: #FFD700;
+                --color-night-100: #348888;
+                --color-night-200: #348888;
+                --color-night-300: #348888;
+                --color-cream: #FAF6EE;
+            }
+
+            :focus-visible {
+                outline: 2px solid var(--color-gold);
+                outline-offset: 2px;
+            }
+
+            /* Responsive Scrollbar Logic */
+            @media (max-width: 1023px) {
+                ::-webkit-scrollbar { display: none; }
+                html { -ms-overflow-style: none; scrollbar-width: none; }
+            }
+            
+            @media (min-width: 1024px) {
+                ::-webkit-scrollbar { width: 6px; display: block; }
+                ::-webkit-scrollbar-track { background: #050b1a; }
+                ::-webkit-scrollbar-thumb { background: #d4af37; border-radius: 10px; }
+                ::-webkit-scrollbar-thumb:hover { background: #FFD700; }
+            }
+            .glass-panel {
+                background-color: rgba(255, 255, 255, 0.05); /* bg-white/5 */
+                backdrop-filter: blur(24px); /* backdrop-blur-xl */
+                border: 1px solid rgba(255, 255, 255, 0.1); /* border-white/10 */
+            }
+            .custom-dropdown-open .dropdown-menu {
+                opacity: 1;
+                pointer-events: auto;
+                transform: translateY(0);
+            }
+        }
+
+        body {
+            cursor: default; 
+        }
+
+        /* Custom Dropdown Styles */
+        .dropdown-menu {
+            opacity: 0;
+            pointer-events: none;
+            transform: translateY(-10px);
+            transition: all 0.2s ease-out;
+        }
+    </style>
+</head>
+
+<body
+    class="bg-[#050b1a] text-[#f8f5f0] min-h-screen overflow-x-hidden selection:bg-gold/30 selection:text-gold font-sans">
+
+    <!-- Background -->
+    <div
+        class="fixed inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIj48ZmlsdGVyIGlkPSJnoiPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjY1IiBudW1PY3RhdmVzPSIzIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsdGVyPSJ1cmwoI2cpIiBvcGFjaXR5PSIwLjA1Ii8+PC9zdmc+')] opacity-20 pointer-events-none z-0 mix-blend-overlay">
+    </div>
+    <div class="fixed inset-0 bg-gradient-to-br from-night-300 via-night-200 to-night-100 -z-10"></div>
+    <div
+        class="fixed top-0 left-0 w-[500px] h-[500px] bg-indigo-600/20 rounded-full blur-[120px] -translate-x-1/2 -translate-y-1/2 -z-10 animate-pulse-glow">
+    </div>
+    <div
+        class="fixed bottom-0 right-0 w-[600px] h-[600px] bg-purple-900/10 rounded-full blur-[120px] translate-x-1/3 translate-y-1/3 -z-10">
+    </div>
+
+    <!-- Navigation -->
+    <nav class="fixed w-full z-50 transition-all duration-300 backdrop-blur-sm border-b border-white/5 py-4">
+        <div class="w-full px-2 sm:px-4 lg:px-[1.5vw] flex justify-between items-center">
+            <a href="index.html" class="text-xl font-serif font-bold text-cream tracking-wider flex items-center gap-2">
+                <i data-lucide="sparkles" class="text-gold w-5 h-5"></i> Писмата на Светулката
+            </a>
+            <div class="flex items-center gap-4">
+                <!-- User Container with Dropdown -->
+                <div class="relative" id="auth-container">
+                    <button id="auth-toggle" onclick="handleAuthClick(event)"
+                        class="flex flex-col items-center gap-1 group px-2 py-1 rounded-xl hover:bg-white/10 transition-colors" aria-label="Профил">
+                        <i data-lucide="user" class="w-5 h-5 text-gold transition-colors"></i>
+                        <!-- Profile Icon Notification Dot -->
+                        <span id="nav-notif-dot"
+                            class="absolute top-1.5 right-3 w-2.5 h-2.5 bg-red-500 rounded-full border-2 border-night-300 hidden"></span>
+                        <span id="auth-tooltip"
+                            class="text-[10px] font-bold uppercase tracking-wider text-cream/80 group-hover:text-cream transition-colors">профил</span>
+                    </button>
+
+                    <!-- Dropdown positioned relative to the user icon -->
+                    <div id="auth-dropdown"
+                        class="absolute left-1/2 -translate-x-1/2 top-full mt-2 w-48 bg-night-200 border border-gold/20 rounded-xl shadow-[0_0_20px_rgba(255,215,0,0.1)] py-2 hidden opacity-0 transition-opacity duration-200 transform origin-top z-50">
+                        <div class="px-4 py-2 border-b border-white/10 mb-2">
+                            <p class="text-xs text-slate-400">Влезли сте като</p>
+                            <p id="auth-user-name" class="text-sm font-medium text-cream truncate">...</p>
+                        </div>
+                        <a href="profile.html"
+                            class="w-full text-left px-4 py-2 text-sm text-gold hover:bg-white/5 transition-colors flex items-center gap-2 mb-1">
+                            <i data-lucide="user" class="w-4 h-4"></i> Моят профил
+                        </a>
+                        <button onclick="handleSignOut()"
+                            class="w-full text-left px-4 py-2 text-sm text-rose-400 hover:bg-white/5 transition-colors flex items-center gap-2">
+                            <i data-lucide="log-out" class="w-4 h-4"></i> Изход
+                        </button>
+                    </div>
+                </div>
+
+
+
+                <button id="cursor-toggle" class="flex flex-col items-center gap-1 group px-2 py-1 rounded-xl hover:bg-white/10 transition-colors"
+                    aria-label="Toggle Custom Cursor">
+                    <i data-lucide="mouse-pointer-2" class="w-5 h-5 text-gold"></i>
+                    <span
+                        class="text-[10px] font-bold uppercase tracking-wider text-cream/80 group-hover:text-cream transition-colors">Курсор</span>
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- ORDER FORM SECTION -->
+    <section class="min-h-screen pt-32 pb-20 relative z-10 px-[5vw] flex items-center justify-center">
+        <div class="glass-panel p-8 md:p-12 rounded-3xl w-full max-w-3xl mx-auto relative shadow-[0_0_50px_-10px_rgba(255,215,0,0.1)] transition-all duration-500 min-h-[600px]"
+            id="form-container">
+
+            <!-- Header -->
+            <div class="text-center mb-10 transition-opacity duration-300" id="step-title-container">
+                <span class="text-gold uppercase tracking-[0.2em] text-xs font-bold opacity-80 mb-3 block"
+                    id="step-indicator">Стъпка 1 от 2</span>
+                <h1 class="text-3xl md:text-4xl font-serif font-bold text-cream transition-opacity" id="step-title">
+                    Персонализирай Магията</h1>
+                <p class="text-slate-200 mt-4 max-w-lg mx-auto text-sm md:text-base transition-opacity" id="step-desc">
+                    Разкажи ни малко повече за детето.</p>
+            </div>
+
+            <form id="order-form" class="space-y-8 relative" onsubmit="handleFormSubmit(event)">
+
+                <!-- STEP 1: PERSONALIZATION -->
+                <div id="step-1" class="max-w-4xl mx-auto transition-all duration-500 ease-in-out">
+
+                    <!-- Child Name -->
+                    <div class="relative group">
+                        <label class="block text-sm font-medium text-gold mb-2 uppercase tracking-wider">Име на
+                            детето</label>
+                        <input type="text" id="childName" placeholder="например Боби" required
+                            class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-cream placeholder-slate-400 focus:outline-none focus:border-gold/50 focus:bg-white/10 transition-all">
+                    </div>
+
+                    <!-- Custom Date Selectors -->
+                    <div class="relative group z-30">
+                        <label class="block text-sm font-medium text-gold mb-2 uppercase tracking-wider">Дата на
+                            раждане</label>
+                        <div class="grid grid-cols-3 gap-4">
+
+                            <!-- Day Input -->
+                            <div class="relative custom-dropdown" id="dropdown-day">
+                                <input type="hidden" id="dobDay" required>
+                                <button type="button"
+                                    class="dropdown-trigger w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-cream text-left flex items-center justify-between hover:border-gold/30 transition-all">
+                                    <span class="text-slate-400 selected-text">Ден</span>
+                                    <i data-lucide="calendar" class="w-4 h-4 text-slate-500"></i>
+                                </button>
+                                <ul
+                                    class="dropdown-menu absolute left-0 top-full mt-2 w-full bg-night-200 border border-gold/20 rounded-xl shadow-xl max-h-60 overflow-y-auto z-50 p-1">
+                                    <!-- Populated by JS -->
+                                </ul>
+                            </div>
+
+                            <!-- Month Input -->
+                            <div class="relative custom-dropdown" id="dropdown-month">
+                                <input type="hidden" id="dobMonth" required>
+                                <button type="button"
+                                    class="dropdown-trigger w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-cream text-left flex items-center justify-between hover:border-gold/30 transition-all">
+                                    <span class="text-slate-400 selected-text">Месец</span>
+                                    <i data-lucide="calendar" class="w-4 h-4 text-slate-500"></i>
+                                </button>
+                                <ul
+                                    class="dropdown-menu absolute left-0 top-full mt-2 w-full bg-night-200 border border-gold/20 rounded-xl shadow-xl max-h-60 overflow-y-auto z-50 p-1">
+                                    <!-- Populated by JS -->
+                                </ul>
+                            </div>
+
+                            <!-- Year Input -->
+                            <div class="relative custom-dropdown" id="dropdown-year">
+                                <input type="hidden" id="dobYear" required>
+                                <button type="button"
+                                    class="dropdown-trigger w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-cream text-left flex items-center justify-between hover:border-gold/30 transition-all">
+                                    <span class="text-slate-400 selected-text">Година</span>
+                                    <i data-lucide="calendar" class="w-4 h-4 text-slate-500"></i>
+                                </button>
+                                <ul
+                                    class="dropdown-menu absolute left-0 top-full mt-2 w-full bg-night-200 border border-gold/20 rounded-xl shadow-xl max-h-60 overflow-y-auto z-50 p-1">
+                                    <!-- Populated by JS -->
+                                </ul>
+                            </div>
+
+                        </div>
+                    </div>
+
+                    <!-- Personalization Text -->
+                    <div class="relative">
+                        <div class="flex items-center gap-2 mb-2">
+                            <label class="block text-sm font-medium text-gold uppercase tracking-wider">Текст по
+                                избор</label>
+
+                            <!-- Tooltip -->
+                            <div class="relative group cursor-pointer" id="tooltip-trigger">
+                                <i data-lucide="info"
+                                    class="w-4 h-4 text-slate-400 hover:text-gold transition-colors"></i>
+                                <div id="tooltip-bubble"
+                                    class="absolute bottom-full left-1/2 -translate-x-1/2 mb-3 w-64 p-3 bg-[#348888] border border-gold/30 rounded-lg shadow-xl text-xs text-slate-300 leading-relaxed opacity-0 invisible group-hover:opacity-100 group-hover:visible transition-all duration-300 pointer-events-none z-20 tooltip-mobile">
+                                    Тук можеш да опишеш успехите на детето или неща, за които има нужда от подкрепа.
+                                    Светулката ще ги вплете в историята по вълшебен начин.
+                                    <div
+                                        class="absolute top-full left-1/2 -translate-x-1/2 -mt-1 border-4 border-transparent border-t-gold/30">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <textarea id="personalizationText" rows="5"
+                            placeholder="напр. Малкият Иван беше много послушен този месец..."
+                            class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-cream placeholder-slate-400 focus:outline-none focus:border-gold/50 focus:bg-white/10 transition-all resize-none"></textarea>
+                    </div>
+
+                    <button type="button" onclick="goToStep2()" id="step1-submit-btn" disabled
+                        class="w-full py-4 bg-gold text-night-300 font-bold rounded-xl shadow-[0_0_20px_rgba(255,215,0,0.3)] hover:shadow-[0_0_35px_rgba(255,215,0,0.5)] transform hover:scale-[1.02] transition-all flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed disabled:transform-none disabled:shadow-none">
+                        Продължи <i data-lucide="arrow-right" class="w-5 h-5"></i>
+                    </button>
+                </div>
+
+
+                <!-- STEP 2: Parent & Delivery (Hidden) -->
+                <div id="step-2" class="space-y-8 hidden opacity-0 transition-opacity duration-500">
+
+                    <!-- Parent Info -->
+                    <div class="grid md:grid-cols-2 gap-6">
+                        <div class="space-y-2">
+                            <label class="text-sm text-gold uppercase tracking-wider">Вашето Име</label>
+                            <input type="text" id="parentName" required
+                                class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-3 text-cream focus:border-gold/50 focus:outline-none">
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm text-gold uppercase tracking-wider">Телефон</label>
+                            <input type="tel" id="parentPhone" required placeholder="0888123456"
+                                oninput="this.value = this.value.replace(/[^0-9]/g, '');"
+                                class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-4 text-cream focus:border-gold/50 focus:outline-none">
+                        </div>
+                        <div class="space-y-2 md:col-span-2">
+                            <label class="text-sm text-gold uppercase tracking-wider">Имейл</label>
+                            <input type="email" id="parentEmail" required placeholder="example@email.com"
+                                class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-4 text-cream focus:border-gold/50 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <!-- Delivery Options -->
+                    <div class="space-y-4">
+                        <label class="text-sm text-gold uppercase tracking-wider block">Начин на доставка</label>
+
+                        <!-- Option 1: BG Post -->
+                        <label class="block relative cursor-pointer group">
+                            <input type="radio" name="delivery" value="post" checked onchange="updateTotal()"
+                                class="peer sr-only">
+                            <div
+                                class="p-4 rounded-xl border border-white/10 bg-white/5 flex items-center justify-between hover:border-gold/50 hover:shadow-lg hover:shadow-gold/5 peer-checked:border-gold peer-checked:bg-gold/10 transition-all active:scale-[0.98]">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-cream group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+                                        <i data-lucide="truck" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-cream">Български пощи</div>
+                                        <div class="text-xs text-slate-400">Стандартна доставка</div>
+                                    </div>
+                                </div>
+                                <div class="font-bold text-gold">0.00 €</div>
+                            </div>
+                        </label>
+
+                        <!-- Option 2: BoxNow -->
+                        <label class="block relative cursor-pointer group">
+                            <input type="radio" name="delivery" value="boxnow" onchange="updateTotal()"
+                                class="peer sr-only">
+                            <div
+                                class="p-4 rounded-xl border border-white/10 bg-white/5 flex items-center justify-between hover:border-gold/50 hover:shadow-lg hover:shadow-gold/5 peer-checked:border-gold peer-checked:bg-gold/10 transition-all active:scale-[0.98]">
+                                <div class="flex items-center gap-3">
+                                    <div
+                                        class="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-rose-400 group-hover:scale-110 group-hover:rotate-3 transition-transform duration-300">
+                                        <i data-lucide="box" class="w-5 h-5"></i>
+                                    </div>
+                                    <div>
+                                        <div class="font-bold text-cream">BoxNow</div>
+                                        <div class="text-xs text-slate-400">Експресна доставка до автомат</div>
+                                    </div>
+                                </div>
+                                <div class="font-bold text-gold" id="boxnow-price-label">+6.00 €</div>
+                            </div>
+                        </label>
+                    </div>
+
+                    <!-- CONDITIONAL FIELDS -->
+                    <!-- 1. Address Form (BG Post) -->
+                    <div id="address-form-container" class="space-y-6 transition-all duration-300">
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="space-y-2">
+                                <label class="text-sm text-gold uppercase tracking-wider">Град / Село</label>
+                                <input type="text" id="city"
+                                    class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-4 text-cream focus:border-gold/50 focus:outline-none">
+                            </div>
+                            <div class="space-y-2">
+                                <label class="text-sm text-gold uppercase tracking-wider">Пощенски код</label>
+                                <input type="text" id="zip"
+                                    class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-4 text-cream focus:border-gold/50 focus:outline-none">
+                            </div>
+                        </div>
+                        <div class="space-y-2">
+                            <label class="text-sm text-gold uppercase tracking-wider">Адрес за доставка</label>
+                            <input type="text" id="address" placeholder="Улица, номер, блок, вход, етаж, апартамент"
+                                class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-4 text-cream focus:border-gold/50 focus:outline-none">
+                        </div>
+                    </div>
+
+                    <!-- 2. BoxNow Container (Hidden by default) -->
+                    <div id="boxnow-container" class="hidden space-y-4 transition-all duration-300">
+                        <div class="space-y-2">
+                            <label class="text-sm text-gold uppercase tracking-wider block">Избран Автомат</label>
+
+                            <!-- Hidden Inputs for logic -->
+                            <input type="hidden" id="boxnow-locker-id">
+
+                            <!-- Readonly Display -->
+                            <div class="relative">
+                                <input type="text" id="boxnow-locker-address" readonly
+                                    placeholder="Моля, изберете автомат от картата"
+                                    class="w-full bg-white/5 border border-white/10 rounded-xl px-4 py-4 text-cream focus:border-gold/50 focus:outline-none pr-12 text-sm cursor-not-allowed opacity-80">
+                                <i data-lucide="map-pin"
+                                    class="absolute right-4 top-1/2 -translate-y-1/2 w-5 h-5 text-rose-400"></i>
+                            </div>
+                        </div>
+
+                        <!-- BoxNow Map Button/Container -->
+                        <!-- Replace '12345' with real Partner ID later. -->
+                        <div class="boxnow-map-widget" style="width: 100%; height: 450px; display: none;"
+                            id="boxnow-map" data-partner-id="12345" data-order-target="boxnow-map">
+                        </div>
+
+                        <button type="button" onclick="openBoxNowMap()" id="boxnow-trigger-btn"
+                            class="w-full py-3 bg-white/10 border border-gold/30 text-gold font-bold rounded-xl hover:bg-gold/20 transition-all flex items-center justify-center gap-2 active:scale-95">
+                            <i data-lucide="map"></i> Избери най-близкия BoxNow автомат
+                        </button>
+                    </div>
+
+                    <!-- Order Summary -->
+                    <div class="bg-night-100/50 rounded-xl p-6 mb-8 border border-white/5 text-sm text-slate-300">
+                        <h3 class="text-cream font-serif font-bold mb-4 border-b border-white/10 pb-2">Обобщение на
+                            поръчката</h3>
+                        <div id="summary-child-name-container"
+                            class="text-gold font-serif italic mb-2 pb-2 border-b border-white/5 hidden">
+                            Магия за: <span id="summary-child-name" class="font-bold"></span>
+                        </div>
+                        <div class="space-y-2 text-sm">
+                            <div class="flex justify-between text-slate-200">
+                                <span id="summary-plan-name">Вълшебен Полусезон (6 месеца)</span>
+                                <span id="summary-plan-price">36.00 €</span>
+                            </div>
+                            <div class="flex justify-between text-slate-200">
+                                <span>Доставка</span>
+                                <span id="summary-delivery-price">0.00 €</span>
+                            </div>
+                            <div
+                                class="flex justify-between text-cream font-bold text-lg pt-2 mt-2 border-t border-white/10">
+                                <span>Общо</span>
+                                <div class="text-right">
+                                    <div class="text-gold" id="total-eur">36.00 €</div>
+                                    <div class="text-xs text-slate-500" id="total-bgn">70.41 лв.</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Terms -->
+                    <div class="flex items-start gap-3 p-4 bg-white/5 rounded-xl border border-white/10">
+                        <input type="checkbox" id="terms" required
+                            class="mt-1 w-4 h-4 rounded border-white/20 bg-white/5 text-gold focus:ring-gold focus:ring-offset-0 cursor-pointer">
+                        <label for="terms" class="text-xs text-slate-300 cursor-pointer">
+                            Съгласен съм с <a href="terms.html" target="_blank" class="text-gold hover:underline">Общите
+                                условия</a> и <a href="privacy.html" target="_blank"
+                                class="text-gold hover:underline">Политиката за поверителност</a>.
+                        </label>
+                    </div>
+
+                    <div class="flex gap-4">
+                        <button type="button" onclick="handleBackNavigation(event)"
+                            class="w-1/3 py-4 border border-white/20 text-slate-400 font-bold rounded-xl hover:bg-white/5 hover:text-cream transition-all active:scale-95">
+                            Назад
+                        </button>
+                        <button type="submit"
+                            class="w-2/3 py-4 bg-gold text-night-300 font-bold rounded-xl shadow-[0_0_20px_rgba(255,215,0,0.3)] hover:shadow-[0_0_35px_rgba(255,215,0,0.5)] transform hover:scale-[1.02] active:scale-95 transition-all">
+                            Поръчай Сега
+                        </button>
+                    </div>
+                </div>
+
+            </form>
+        </div>
+    </section>
+
+    <!-- Loading Overlay -->
+    <div id="loading-overlay"
+        class="fixed inset-0 bg-night-300/80 backdrop-blur-sm z-[60] hidden flex-col items-center justify-center text-center opacity-0 transition-opacity duration-500">
+        <div class="relative w-24 h-24 mb-6">
+            <div class="absolute inset-0 border-4 border-white/10 rounded-full"></div>
+            <div class="absolute inset-0 border-4 border-gold rounded-full border-t-transparent animate-spin"></div>
+            <i data-lucide="sparkles" class="absolute inset-0 m-auto text-gold w-8 h-8 animate-pulse"></i>
+        </div>
+        <h2 class="text-2xl font-serif text-cream font-bold mb-2">Обработваме магията...</h2>
+        <p class="text-gold animate-pulse">Светулката изпраща твоя сигнал...</p>
+    </div>
+
+    <!-- Scripts -->
+    <script>
+        lucide.createIcons();
+
+        /* --- SUPABASE CONFIG --- */
+        const SUPABASE_URL = 'https://ehuixolpofiltajugzmw.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_2XgD6ZXQdbnEZWTdWwhcJA_LfeMH04D';
+        const supabaseClient = window.supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        /* --- Constants & Data --- */
+        const RATE_BGN = 1.95583;
+        const PLANS = {
+            1: { name: 'Първа искра (1 месец)', price: 7.50, boxnow: 1.00 },
+            3: { name: 'Сезон на откривателя (3 месеца)', price: 19.50, boxnow: 3.00 },
+            6: { name: 'Вълшебен Полусезон (6 месеца)', price: 36.00, boxnow: 6.00 },
+            12: { name: 'Година на Чудесата (12 месеца)', price: 69.00, boxnow: 12.00 }
+        };
+        const MONTHS = ['Януари', 'Февруари', 'Март', 'Април', 'Май', 'Юни', 'Юли', 'Август', 'Септември', 'Октомври', 'Ноември', 'Декември'];
+
+        let currentPlanId = 6;
+
+        // Auto-fill User Data from Session
+        function autoFillUserData(user) {
+            const email = user.email;
+            const fullName = user.user_metadata?.full_name;
+            const phone = user.user_metadata?.phone;
+
+            const emailInput = document.getElementById('parentEmail');
+            const nameInput = document.getElementById('parentName');
+            const phoneInput = document.getElementById('parentPhone');
+
+            let updated = false;
+
+            if (email && emailInput.value === '') {
+                emailInput.value = email;
+                updated = true;
+            }
+            if (fullName && nameInput.value === '') {
+                nameInput.value = fullName;
+                updated = true;
+            }
+            if (phone && phoneInput.value === '') {
+                phoneInput.value = phone;
+                updated = true;
+            }
+
+            if (updated) {
+                saveDraft();
+            }
+        }
+
+        document.addEventListener('DOMContentLoaded', () => {
+            loadDraft();
+            initCustomDropdowns();
+            initStep1Logic();
+            initPersistenceListeners();
+
+            /* --- INITIALIZATION --- */
+
+            // 1. Get Plan
+            const params = new URLSearchParams(window.location.search);
+            const planParam = parseInt(params.get('plan'));
+            if (planParam && PLANS[planParam]) {
+                currentPlanId = planParam;
+            }
+
+            // 2. Init UI
+            updateTotal();
+            document.getElementById('boxnow-price-label').textContent = `+${PLANS[currentPlanId].boxnow.toFixed(2)} €`;
+
+            // Popstate listener for history
+            window.addEventListener('popstate', (event) => {
+                const s2 = document.getElementById('step-2');
+                if (!s2.classList.contains('hidden')) {
+                    goToStep1(true);
+                }
+            });
+            const ttTrigger = document.getElementById('tooltip-trigger');
+            const ttBubble = document.getElementById('tooltip-bubble');
+            if (ttTrigger) {
+                ttTrigger.addEventListener('click', (e) => {
+                    if (window.innerWidth < 768) {
+                        e.stopPropagation();
+                        e.preventDefault();
+                        ttBubble.classList.toggle('invisible');
+                        ttBubble.classList.toggle('opacity-0');
+                    }
+                });
+            }
+
+            // 3. Auto-fill User Data from Session & Protect Route
+            supabaseClient.auth.getSession().then(({ data: { session } }) => {
+                if (!session) {
+                    window.location.href = 'index.html';
+                } else if (session.user) {
+                    autoFillUserData(session.user);
+                    validateStep1();
+                    updateUserUI(session.user);
+                }
+            });
+
+            supabaseClient.auth.onAuthStateChange((event, session) => {
+                if (!session) {
+                    window.location.href = 'index.html';
+                } else if (session.user) {
+                    autoFillUserData(session.user);
+                    updateUserUI(session.user);
+                }
+            });
+        });
+
+        /* --- Navigation Logic --- */
+        function handleBackNavigation(e) {
+            e.preventDefault();
+            const s2 = document.getElementById('step-2');
+            if (!s2.classList.contains('hidden')) {
+                // In Step 2 -> Go Back
+                if (history.state && history.state.step === 2) {
+                    history.back();
+                    return;
+                }
+                goToStep1(true);
+            } else {
+                window.location.href = 'index.html';
+            }
+        }
+
+        /* --- BoxNow Integration --- */
+        let boxnowInitialized = false;
+
+        function openBoxNowMap() {
+            const map = document.getElementById('boxnow-map');
+            const btn = document.getElementById('boxnow-trigger-btn');
+
+            const partnerId = map.getAttribute('data-partner-id');
+            if (!partnerId || partnerId === '12345') {
+                console.warn('BoxNow Widget: Using placeholder Partner ID (12345).');
+            }
+
+            if (map.style.display !== 'none') return;
+
+            map.style.display = 'block';
+            btn.style.display = 'none';
+
+            if (!boxnowInitialized || map.children.length === 0) {
+                const script = document.createElement('script');
+                script.src = 'https://widget.boxnow.bg/widget.js';
+                document.body.appendChild(script);
+                boxnowInitialized = true;
+            }
+
+            window.addEventListener("message", boxnowListener);
+            window.dispatchEvent(new Event('resize'));
+        }
+
+        function boxnowListener(event) {
+            if (event.data?.boxnow) {
+                const { lockerId, address } = event.data.boxnow;
+                if (lockerId) {
+                    selectLocker(lockerId, address);
+                }
+            }
+        }
+
+        function selectLocker(id, address) {
+            document.getElementById('boxnow-locker-id').value = id;
+            document.getElementById('boxnow-locker-address').value = address || `Автомат ${id}`;
+            document.getElementById('boxnow-map').style.display = 'none';
+
+            const btn = document.getElementById('boxnow-trigger-btn');
+            btn.style.display = 'flex';
+            btn.innerHTML = '<i data-lucide="map"></i> Промени автомата';
+        }
+
+        /* --- Custom Dropdowns Logic --- */
+        function initCustomDropdowns() {
+            const dayList = document.querySelector('#dropdown-day .dropdown-menu');
+            for (let i = 1; i <= 31; i++) {
+                addOption(dayList, i, i, 'dobDay');
+            }
+
+            const monthList = document.querySelector('#dropdown-month .dropdown-menu');
+            MONTHS.forEach((m, i) => {
+                addOption(monthList, m, i + 1, 'dobMonth');
+            });
+
+            const yearList = document.querySelector('#dropdown-year .dropdown-menu');
+            const currentYear = new Date().getFullYear();
+            for (let i = currentYear; i >= 2010; i--) {
+                addOption(yearList, i, i, 'dobYear');
+            }
+
+            document.addEventListener('click', (e) => {
+                if (!e.target.closest('.custom-dropdown')) {
+                    document.querySelectorAll('.custom-dropdown').forEach(d => {
+                        d.classList.remove('custom-dropdown-open');
+                    });
+                }
+            });
+        }
+
+        function addOption(list, text, value, hiddenInputId) {
+            const li = document.createElement('li');
+            li.className = 'px-4 py-2 hover:bg-gold/10 hover:text-gold cursor-pointer rounded-lg text-sm transition-colors text-slate-300';
+            li.textContent = text;
+            li.onclick = (e) => {
+                e.stopPropagation();
+                document.querySelectorAll('.custom-dropdown').forEach(d => d.classList.remove('custom-dropdown-open'));
+
+                const container = list.parentElement;
+                container.querySelector('input').value = value;
+                container.querySelector('.selected-text').textContent = text;
+                container.querySelector('.selected-text').classList.remove('text-slate-400');
+                container.querySelector('.selected-text').classList.add('text-cream');
+
+                validateStep1();
+            };
+            list.appendChild(li);
+        }
+
+        document.querySelectorAll('.dropdown-trigger').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const parent = btn.parentElement;
+                const wasOpen = parent.classList.contains('custom-dropdown-open');
+                document.querySelectorAll('.custom-dropdown').forEach(d => d.classList.remove('custom-dropdown-open'));
+                if (!wasOpen) {
+                    parent.classList.add('custom-dropdown-open');
+                }
+            });
+        });
+
+
+        /* --- Step 1 Validation --- */
+        function initStep1Logic() {
+            const nameInput = document.getElementById('childName');
+            if (nameInput) {
+                nameInput.addEventListener('input', validateStep1);
+            }
+            validateStep1();
+        }
+
+        function validateStep1() {
+            const name = document.getElementById('childName').value.trim();
+            const d = document.getElementById('dobDay').value;
+            const m = document.getElementById('dobMonth').value;
+            const y = document.getElementById('dobYear').value;
+            const btn = document.getElementById('step1-submit-btn');
+
+            if (name && d && m && y) {
+                btn.disabled = false;
+            } else {
+                btn.disabled = true;
+            }
+        }
+
+        /* --- Final Submission Logic --- */
+        async function handleFormSubmit(event) {
+            event.preventDefault();
+            const form = event.target;
+
+            // 1. Show Loading UI
+            const btn = form.querySelector('button[type="submit"]');
+            const overlay = document.getElementById('loading-overlay');
+            if (overlay) {
+                overlay.classList.remove('hidden');
+                requestAnimationFrame(() => overlay.classList.remove('opacity-0'));
+            }
+            btn.disabled = true;
+            btn.innerText = "Обработване...";
+
+            // 2. Prepare Data
+            const { data: { session } } = await supabaseClient.auth.getSession();
+            const formData = {
+                child_name: document.getElementById('childName').value,
+                plan_id: currentPlanId.toString(),
+                price: document.getElementById('total-eur').textContent,
+                parent_email: document.getElementById('parentEmail').value,
+                parent_phone: document.getElementById('parentPhone').value,
+                delivery_method: document.querySelector('input[name="delivery"]:checked').value,
+                delivery_details: JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'),
+                status: 'new', // Initial status
+                user_id: session ? session.user.id : null,
+                plan_duration: currentPlanId, // The duration of the plan in months (e.g. 6 or 12)
+                current_month: 1 // Everyone starts at month 1
+            };
+
+            console.log('Sending order to Supabase...', formData);
+
+            // 3. Send to Database
+            const { data, error } = await supabaseClient
+                .from('orders')
+                .insert([formData])
+                .select();
+
+            // 4. Handle Result
+            if (error) {
+                console.error('Supabase Error:', error);
+                alert('Възникна грешка: ' + error.message);
+                if (overlay) overlay.classList.add('hidden');
+                btn.disabled = false;
+                btn.innerText = "Поръчай Сега";
+            } else {
+                console.log('Order created:', data);
+                // Clear local draft
+                localStorage.removeItem(STORAGE_KEY);
+
+                // Redirect to success page
+                window.location.href = 'success.html';
+            }
+        }
+
+        /* --- Flow Navigation --- */
+        /* --- Auth Dropdown Logic --- */
+        function handleAuthClick() {
+            const dropdown = document.getElementById('auth-dropdown');
+            if (dropdown.classList.contains('hidden')) {
+                dropdown.classList.remove('hidden');
+                requestAnimationFrame(() => dropdown.classList.remove('opacity-0'));
+            } else {
+                dropdown.classList.add('opacity-0');
+                setTimeout(() => dropdown.classList.add('hidden'), 200);
+            }
+        }
+
+        async function handleSignOut() {
+            await supabaseClient.auth.signOut();
+            window.location.href = 'index.html?logout=true';
+        }
+
+        function updateUserUI(user) {
+            const authName = document.getElementById('auth-user-name');
+            const authTooltip = document.getElementById('auth-tooltip');
+            const notifBtn = document.getElementById('notif-toggle');
+            if (user) {
+                let displayName = user.user_metadata?.full_name || user.email.split('@')[0];
+                if (authName) authName.textContent = displayName;
+                if (authTooltip) authTooltip.textContent = 'профил';
+                if (notifBtn) {
+                    notifBtn.classList.remove('hidden');
+                    checkUnreadNotifications(user.id);
+                }
+            } else {
+                if (authTooltip) authTooltip.textContent = 'Вход';
+                if (notifBtn) notifBtn.classList.add('hidden');
+            }
+        }
+
+        async function checkUnreadNotifications(userId) {
+            const badge = document.getElementById('notif-badge');
+            try {
+                const { count, error } = await supabaseClient
+                    .from('notifications')
+                    .select('*', { count: 'exact', head: true })
+                    .eq('user_id', userId)
+                    .is('read_at', null);
+                if (error) throw error;
+                if (count > 0) {
+                    if (badge) badge.classList.remove('hidden');
+                } else {
+                    if (badge) badge.classList.add('hidden');
+                }
+            } catch (err) {
+                console.warn("Could not fetch notification count:", err.message);
+            }
+        }
+
+        function goToStep2() {
+            const name = document.getElementById('childName').value;
+            document.getElementById('summary-child-name').textContent = name;
+            document.getElementById('summary-child-name-container').classList.remove('hidden');
+            document.getElementById('step-indicator').textContent = 'Стъпка 2 от 2';
+            document.getElementById('step-title').textContent = 'Данни за Доставка';
+            document.getElementById('step-desc').textContent = 'Почти сме готови! Къде да изпратим вълшебството?';
+
+            const s1 = document.getElementById('step-1');
+            const s2 = document.getElementById('step-2');
+
+            s1.classList.add('opacity-0');
+            setTimeout(() => {
+                s1.classList.add('hidden');
+                s2.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    s2.classList.remove('opacity-0');
+                });
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                history.pushState({ step: 2 }, "Step 2", "?step=2");
+            }, 500);
+        }
+
+        function goToStep1() {
+            if (window.event) window.event.preventDefault();
+            document.getElementById('step-indicator').textContent = 'Стъпка 1 от 2';
+            document.getElementById('step-title').textContent = 'Персонализирай Магията';
+            document.getElementById('step-desc').textContent = 'Разкажи ни малко повече за детето.';
+
+            const s1 = document.getElementById('step-1');
+            const s2 = document.getElementById('step-2');
+
+            s2.classList.add('opacity-0');
+            setTimeout(() => {
+                s2.classList.add('hidden');
+                s1.classList.remove('hidden');
+                requestAnimationFrame(() => {
+                    s1.classList.remove('opacity-0');
+                });
+            }, 500);
+        }
+
+        /* --- Persistence Logic --- */
+        const STORAGE_KEY = 'firefly_universal_draft';
+
+        function saveDraft() {
+            const formData = {
+                // Step 1
+                childName: document.getElementById('childName').value,
+                dobDay: document.getElementById('dobDay').value,
+                dobMonth: document.getElementById('dobMonth').value,
+                dobYear: document.getElementById('dobYear').value,
+                personalizationText: document.getElementById('personalizationText').value,
+
+                // Step 2
+                parentName: document.getElementById('parentName').value,
+                parentPhone: document.getElementById('parentPhone').value,
+                parentEmail: document.getElementById('parentEmail').value,
+
+                delivery: document.querySelector('input[name="delivery"]:checked')?.value || 'post',
+
+                // Address (Post)
+                city: document.getElementById('city').value,
+                zip: document.getElementById('zip').value,
+                address: document.getElementById('address').value,
+
+                // BoxNow
+                lockerId: document.getElementById('boxnow-locker-id').value,
+                lockerAddr: document.getElementById('boxnow-locker-address').value,
+
+                // Terms
+                terms: document.getElementById('terms').checked
+            };
+
+            localStorage.setItem(STORAGE_KEY, JSON.stringify(formData));
+        }
+
+        function loadDraft() {
+            const saved = localStorage.getItem(STORAGE_KEY);
+            if (!saved) return;
+
+            try {
+                const data = JSON.parse(saved);
+
+                // Helper to safely set value
+                const setVal = (id, val) => {
+                    const el = document.getElementById(id);
+                    if (el && val !== undefined) el.value = val;
+                };
+
+                // Step 1
+                setVal('childName', data.childName);
+                setVal('dobDay', data.dobDay);
+                setVal('dobMonth', data.dobMonth);
+                setVal('dobYear', data.dobYear);
+                setVal('personalizationText', data.personalizationText);
+
+                // Update Dropdown UI Text
+                updateDropdownUI('dropdown-day', data.dobDay);
+                updateDropdownUI('dropdown-month', data.dobMonth);
+                updateDropdownUI('dropdown-year', data.dobYear);
+
+                // Step 2
+                setVal('parentName', data.parentName);
+                setVal('parentPhone', data.parentPhone);
+                setVal('parentEmail', data.parentEmail);
+
+                // Delivery Radio
+                if (data.delivery) {
+                    const radio = document.querySelector(`input[name="delivery"][value="${data.delivery}"]`);
+                    if (radio) radio.checked = true;
+                }
+
+                // Address
+                setVal('city', data.city);
+                setVal('zip', data.zip);
+                setVal('address', data.address);
+
+                // BoxNow
+                setVal('boxnow-locker-id', data.lockerId);
+                // Only set address text if we have an ID, otherwise leave default placeholder
+                if (data.lockerId && data.lockerAddr) {
+                    setVal('boxnow-locker-address', data.lockerAddr);
+                    // Show "Change" button state if locker is selected
+                    const btn = document.getElementById('boxnow-trigger-btn');
+                    btn.style.display = 'flex';
+                    btn.innerHTML = '<i data-lucide="map"></i> Промени автомата';
+                }
+
+                // Terms
+                const terms = document.getElementById('terms');
+                if (terms && data.terms !== undefined) terms.checked = data.terms;
+
+                // Re-run logic
+                validateStep1();
+                updateTotal();
+
+            } catch (e) {
+                console.error('Error loading draft:', e);
+            }
+        }
+
+        function updateDropdownUI(containerId, value) {
+            if (!value) return;
+            const container = document.getElementById(containerId);
+            if (!container) return;
+
+            let displayDetails = value;
+            if (containerId === 'dropdown-month') {
+                const mIndex = parseInt(value) - 1;
+                if (MONTHS[mIndex]) displayDetails = MONTHS[mIndex];
+            }
+
+            const span = container.querySelector('.selected-text');
+            if (span) {
+                span.textContent = displayDetails;
+                span.classList.remove('text-slate-400');
+                span.classList.add('text-cream');
+            }
+        }
+
+        function initPersistenceListeners() {
+            const allInputs = document.querySelectorAll('input, textarea, select');
+            allInputs.forEach(el => {
+                el.addEventListener('input', saveDraft);
+                el.addEventListener('change', saveDraft);
+                el.addEventListener('blur', saveDraft);
+            });
+        }
+
+        /* --- Math & UI Logic --- */
+        function updateTotal() {
+            const plan = PLANS[currentPlanId];
+            const deliveryOption = document.querySelector('input[name="delivery"]:checked').value;
+            const addrContainer = document.getElementById('address-form-container');
+            const boxnowContainer = document.getElementById('boxnow-container');
+            const cityInput = document.getElementById('city');
+            const zipInput = document.getElementById('zip');
+            const addressInput = document.getElementById('address');
+
+            if (deliveryOption === 'boxnow') {
+                addrContainer.classList.add('hidden');
+                boxnowContainer.classList.remove('hidden');
+                cityInput.required = false;
+                zipInput.required = false;
+                addressInput.required = false;
+            } else {
+                addrContainer.classList.remove('hidden');
+                boxnowContainer.classList.add('hidden');
+                cityInput.required = true;
+                zipInput.required = true;
+                addressInput.required = true;
+            }
+
+            let deliveryPrice = 0;
+            if (deliveryOption === 'boxnow') {
+                deliveryPrice = plan.boxnow;
+            }
+
+            const totalEur = plan.price + deliveryPrice;
+            const totalBgn = totalEur * RATE_BGN;
+
+            document.getElementById('summary-plan-name').textContent = plan.name;
+            document.getElementById('summary-plan-price').textContent = `${plan.price.toFixed(2)} €`;
+            document.getElementById('summary-delivery-price').textContent = `${deliveryPrice.toFixed(2)} €`;
+            document.getElementById('total-eur').textContent = `${totalEur.toFixed(2)} €`;
+            document.getElementById('total-bgn').textContent = `${totalBgn.toFixed(2)} лв.`;
+
+            // Save draft on total update (covers radio changes)
+            saveDraft();
+        }
+    </script>
+
+    <script>
+        /* --- Custom Cursor Logic (Global) --- */
+        const cursorToggle = document.getElementById('cursor-toggle');
+
+        // Check Preference
+        const savedCursor = localStorage.getItem('customCursor');
+        let isCursorEnabled = savedCursor !== 'disabled';
+
+        function updateCursorState() {
+            if (isCursorEnabled) {
+                document.body.classList.remove('no-custom-cursor');
+                // If elements exist
+                const cursorDot = document.getElementById('cursor-dot');
+                if (cursorDot) cursorDot.style.display = 'block';
+            } else {
+                document.body.classList.add('no-custom-cursor');
+                const cursorDot = document.getElementById('cursor-dot');
+                if (cursorDot) cursorDot.style.display = 'none';
+            }
+
+            if (cursorToggle) {
+                cursorToggle.style.opacity = isCursorEnabled ? '1' : '0.5';
+            }
+        }
+
+        if (cursorToggle) {
+            cursorToggle.addEventListener('click', (e) => {
+                e.preventDefault(); // Prevent jump
+                isCursorEnabled = !isCursorEnabled;
+                localStorage.setItem('customCursor', isCursorEnabled ? 'enabled' : 'disabled');
+                updateCursorState();
+            });
+        }
+
+        window.addEventListener('load', updateCursorState);
+    </script>
+    <!-- Messenger Chat Button -->
+    <a href="https://m.me/YOUR_PAGE_NAME" target="_blank"
+        class="fixed bottom-6 right-6 z-[100] hover:scale-110 transition-all duration-300 animate-bounce-slow drop-shadow-[0_4px_12px_rgba(0,132,255,0.5)] group">
+
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="w-[60px] h-[60px]">
+            <defs>
+                <linearGradient id="messenger-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#00C6FF;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#0078FF;stop-opacity:1" />
+                </linearGradient>
+            </defs>
+            <path fill="url(#messenger-grad)"
+                d="M256 0C114.6 0 0 106.1 0 237c0 70 36.5 132.5 94.2 175.3v93.2l85.9-47.2c24 6.7 49.5 10.4 75.9 10.4 141.4 0 256-106.1 256-237S397.4 0 256 0z" />
+            <path fill="#ffffff" d="M278 317l-63-67-122 67 134-143 63 67 122-67-134 143z" />
+        </svg>
+
+        <span
+            class="absolute right-full mr-4 top-1/2 -translate-y-1/2 bg-white text-gray-800 px-4 py-2 rounded-xl text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-lg pointer-events-none font-sans">
+            Пишете ни
+            <span class="absolute top-1/2 -translate-y-1/2 -right-1 w-2 h-2 bg-white rotate-45"></span>
+        </span>
+    </a>
+    <!-- Page Loading Spinner -->
+    <div id="page-loader"
+        class="fixed inset-0 bg-night-300 z-[9999] flex items-center justify-center transition-opacity duration-500">
+        <div class="relative">
+            <div class="animate-spin rounded-full h-20 w-20 border-t-4 border-b-4 border-gold"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+                <div class="h-3 w-3 bg-gold rounded-full animate-pulse"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('load', function () {
+            const loader = document.getElementById('page-loader');
+            if (!loader) return;
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                }, 500);
+            }, 300);
+        });
+    </script>
+</body>
+
+</html>

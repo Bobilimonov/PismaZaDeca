@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="bg" class="scroll-smooth">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Светулчо Контрол | Админ Панел</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <!-- Supabase Library -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Fraunces"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        night: {
+                            100: '#348888',
+                            200: '#348888',
+                            300: '#348888',
+                        },
+                        gold: '#FFD700',
+                        cream: '#FDFCF0',
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            .glass-panel {
+                background-color: rgba(255, 255, 255, 0.05);
+                backdrop-filter: blur(24px);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-night-300 text-cream min-h-screen">
+
+    <!-- Mini Auth Overlay -->
+    <div id="admin-auth" class="fixed inset-0 z-50 bg-night-300 flex items-center justify-center">
+        <div class="glass-panel p-8 rounded-2xl text-center max-w-sm w-full mx-4">
+            <i data-lucide="lock" class="w-10 h-10 text-gold mx-auto mb-4"></i>
+            <h2 class="text-xl font-serif text-cream mb-4">Достъп за Светулки</h2>
+            <input type="password" id="admin-pin"
+                class="w-full bg-night-200 border border-white/10 rounded-xl px-4 py-3 text-center text-cream focus:border-gold outline-none mb-4"
+                placeholder="Таен код...">
+            <button onclick="checkPin()"
+                class="w-full bg-gold text-night-300 font-bold py-3 rounded-xl hover:bg-yellow-400 transition-colors">Влез
+                в склада</button>
+            <p id="pin-error" class="text-rose-400 text-sm mt-3 hidden">Грешен код.</p>
+        </div>
+    </div>
+
+    <!-- Notification Modal -->
+    <div id="notification-modal"
+        class="fixed inset-0 z-50 bg-night-300/90 hidden items-center justify-center p-4 backdrop-blur-sm">
+        <div class="glass-panel p-6 sm:p-8 rounded-2xl w-full max-w-2xl mx-auto shadow-2xl border border-gold/30">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-serif text-gold flex items-center gap-2">
+                    <i data-lucide="bell-ring" class="w-6 h-6"></i> Изпрати Известие
+                </h2>
+                <button onclick="closeNotificationModal()" class="text-slate-400 hover:text-white transition-colors">
+                    <i data-lucide="x" class="w-6 h-6"></i>
+                </button>
+            </div>
+
+            <div class="mb-6">
+                <label class="block text-sm font-medium text-slate-300 mb-2">Съдържание на известието</label>
+                <div class="text-xs text-slate-400 mb-2 p-3 bg-night-200 rounded-lg border border-white/5">
+                    <p>Използвайте следните кодове за автоматично заместване:</p>
+                    <ul class="list-disc list-inside mt-1 ml-1 text-gold/80">
+                        <li><strong>XXXX</strong> - Име на родителя (от данните за доставка)</li>
+                        <li><strong>YYYY</strong> - Име на детето</li>
+                    </ul>
+                </div>
+                <textarea id="notification-text" oninput="updateNotificationPreview()" rows="4"
+                    class="w-full bg-night-200 border border-white/10 rounded-xl px-4 py-3 text-cream focus:border-gold focus:ring-1 focus:ring-gold outline-none resize-y"
+                    placeholder="Здравейте XXXX, надяваме се YYYY да харесва писмата..."></textarea>
+            </div>
+
+            <div class="mb-6">
+                <label class="block text-sm font-medium text-slate-300 mb-2">Преглед (за първия избран):</label>
+                <div id="notification-preview"
+                    class="p-4 bg-night-100 rounded-xl border border-white/5 text-cream italic min-h-[4rem]">
+                    Изберете поръчки и въведете текст, за да видите преглед.
+                </div>
+            </div>
+
+            <div class="flex justify-end gap-3">
+                <button onclick="closeNotificationModal()"
+                    class="px-5 py-2.5 rounded-xl border border-white/10 text-slate-300 hover:bg-white/5 transition-colors text-sm font-medium">Отмяна</button>
+                <button id="send-notification-btn" onclick="sendNotifications()"
+                    class="px-5 py-2.5 rounded-xl bg-gold text-night-300 hover:bg-yellow-400 transition-colors text-sm font-bold flex items-center gap-2 shadow-[0_0_15px_rgba(255,215,0,0.3)]">
+                    <i data-lucide="send" class="w-4 h-4"></i> Изпрати на избраните
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- History Modal -->
+    <div id="history-modal"
+        class="fixed inset-0 z-50 bg-night-300/95 hidden items-center justify-center p-4 backdrop-blur-md">
+        <div
+            class="glass-panel p-6 sm:p-8 rounded-2xl w-full max-w-xl mx-auto shadow-2xl border border-sky-400/30 overflow-hidden flex flex-col max-h-[90vh]">
+            <div class="flex justify-between items-center mb-6 shrink-0">
+                <div>
+                    <h2 class="text-xl font-serif text-sky-400 flex items-center gap-2">
+                        <i data-lucide="history" class="w-6 h-6"></i> История на съобщенията
+                    </h2>
+                    <p id="history-subtitle" class="text-xs text-slate-400 mt-1 uppercase tracking-wider"></p>
+                </div>
+                <button onclick="closeHistoryModal()"
+                    class="text-slate-400 hover:text-white transition-colors bg-white/5 p-2 rounded-lg">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <div id="history-list" class="flex-1 overflow-y-auto space-y-4 pr-2 custom-scrollbar">
+                <!-- Loaded by JS -->
+            </div>
+
+            <div class="mt-6 pt-6 border-t border-white/10 flex justify-end shrink-0">
+                <button onclick="closeHistoryModal()"
+                    class="px-6 py-2 rounded-xl bg-white/5 border border-white/10 text-cream hover:bg-white/10 transition-colors text-sm font-medium">Затвори</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="border-b border-white/5 py-4 bg-night-300/80 mb-8">
+        <div class="container mx-auto px-6 flex justify-between items-center">
+            <div class="flex items-center gap-3 text-gold">
+                <i data-lucide="package-search" class="w-6 h-6"></i>
+                <span class="text-xl font-serif font-semibold tracking-wide">Админ Склад</span>
+            </div>
+            <div class="flex gap-4">
+                <button onclick="fetchOrders()"
+                    class="text-sm border border-white/20 px-4 py-2 rounded-lg hover:border-gold hover:text-gold transition-colors flex items-center gap-2">
+                    <i data-lucide="refresh-cw" class="w-4 h-4"></i> Обнови
+                </button>
+                <a href="index.html"
+                    class="text-sm bg-white/5 px-4 py-2 rounded-lg hover:bg-white/10 transition-colors">Към сайта</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Main Content -->
+    <main class="container mx-auto px-6 pb-20">
+        <div
+            class="glass-panel rounded-2xl p-6 mb-6 flex flex-col sm:flex-row gap-4 items-end sm:items-center justify-between shadow-lg border border-gold/20">
+            <div class="flex flex-wrap gap-4 w-full sm:w-auto">
+                <div>
+                    <label class="block text-[10px] uppercase text-cream/80 mb-1 font-bold tracking-widest leading-relaxed">Статус</label>
+                    <select id="filter-status" onchange="renderTable()"
+                        class="bg-night-200 border border-white/10 text-cream text-sm rounded-lg focus:ring-gold focus:border-gold block w-full p-2.5 outline-none">
+                        <option value="active_new" selected>Нови + Активни</option>
+                        <option value="new">Само Нови</option>
+                        <option value="active">Само Активни</option>
+                        <option value="completed">Приключени</option>
+                        <option value="all">Всички поръчки</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block text-[10px] uppercase text-cream/80 mb-1 font-bold tracking-widest leading-relaxed">Очаква писмо №</label>
+                    <select id="filter-month" onchange="renderTable()"
+                        class="bg-night-200 border border-white/10 text-cream text-sm rounded-lg focus:ring-gold focus:border-gold block w-full p-2.5 outline-none">
+                        <option value="all" selected>Всички месеци</option>
+                        <optgroup label="2026">
+                            <option value="2026-0">Януари 2026</option>
+                            <option value="2026-1">Февруари 2026</option>
+                            <option value="2026-2">Март 2026</option>
+                            <option value="2026-3">Април 2026</option>
+                            <option value="2026-4">Май 2026</option>
+                            <option value="2026-5">Юни 2026</option>
+                            <option value="2026-6">Юли 2026</option>
+                            <option value="2026-7">Август 2026</option>
+                            <option value="2026-8">Септември 2026</option>
+                            <option value="2026-9">Октомври 2026</option>
+                            <option value="2026-10">Ноември 2026</option>
+                            <option value="2026-11">Декември 2026</option>
+                        </optgroup>
+                        <optgroup label="2027">
+                            <option value="2027-0">Януари 2027</option>
+                            <option value="2027-1">Февруари 2027</option>
+                            <option value="2027-2">Март 2027</option>
+                            <option value="2027-3">Април 2027</option>
+                            <option value="2027-4">Май 2027</option>
+                            <option value="2027-5">Юни 2027</option>
+                            <option value="2027-6">Юли 2027</option>
+                            <option value="2027-7">Август 2027</option>
+                            <option value="2027-8">Септември 2027</option>
+                            <option value="2027-9">Октомври 2027</option>
+                            <option value="2027-10">Ноември 2027</option>
+                            <option value="2027-11">Декември 2027</option>
+                        </optgroup>
+                    </select>
+                </div>
+                <div class="flex-grow sm:flex-grow-0">
+                    <label class="block text-[10px] uppercase text-cream/80 mb-1 font-bold tracking-widest leading-relaxed">Търсене</label>
+                    <div class="relative w-full sm:w-64">
+                        <div class="absolute inset-y-0 start-0 flex items-center ps-3 pointer-events-none">
+                            <i data-lucide="search" class="w-4 h-4 text-slate-400"></i>
+                        </div>
+                        <input type="text" id="filter-search" onkeyup="renderTable()"
+                            class="bg-night-200 border border-white/10 text-cream text-sm rounded-lg focus:ring-gold focus:border-gold block w-full ps-10 p-2.5 outline-none"
+                            placeholder="Име, тел, имейл...">
+                    </div>
+                </div>
+            </div>
+            <div class="flex gap-2 w-full sm:w-auto mt-4 sm:mt-0">
+                <button id="bulk-notify-btn" onclick="openNotificationModal()" disabled
+                    class="text-sm bg-night-100/50 text-slate-500 border border-white/10 px-4 py-2 rounded-lg cursor-not-allowed flex items-center gap-2 whitespace-nowrap justify-center flex-1 sm:flex-none">
+                    <i data-lucide="bell" class="w-4 h-4"></i> Известие (0)
+                </button>
+                <button id="bulk-dispatch-btn" onclick="processBulkDispatch()" disabled
+                    class="text-sm bg-night-100/50 text-slate-500 border border-white/10 px-4 py-2 rounded-lg cursor-not-allowed flex items-center gap-2 whitespace-nowrap justify-center flex-1 sm:flex-none">
+                    <i data-lucide="send" class="w-4 h-4"></i> Изпрати (0)
+                </button>
+            </div>
+        </div>
+
+        <div class="glass-panel rounded-2xl overflow-hidden border border-gold/20 shadow-lg">
+
+            <div class="overflow-x-auto">
+                <table class="w-full text-left border-collapse" id="orders-table">
+                    <thead>
+                        <tr class="bg-white/5 border-b border-white/10 text-[10px] uppercase tracking-widest text-cream/60">
+                            <th class="p-4 w-10">
+                                <input type="checkbox" id="selectAll" onclick="toggleAllRows(this)"
+                                    class="w-4 h-4 cursor-pointer accent-gold border-white/20 rounded bg-night-200">
+                            </th>
+                            <th class="p-4 font-medium">Дати</th>
+                            <th class="p-4 font-medium whitespace-nowrap">Дете & Текст</th>
+                            <th class="p-4 font-medium">Родител (Имейл / Тел)</th>
+                            <th class="p-4 font-medium">Доставка & Адрес</th>
+                            <th class="p-4 font-medium text-center">Статус</th>
+                            <th class="p-4 font-medium text-right">Сума</th>
+                        </tr>
+                    </thead>
+                    <tbody class="divide-y divide-white/5 text-sm" id="orders-body">
+                        <!-- Loaded by JS -->
+                        <tr>
+                            <td colspan="7" class="p-8 text-center text-slate-500">Зареждане на поръчки...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+
+        // Very basic protection
+        function checkPin() {
+            const val = document.getElementById('admin-pin').value;
+            if (val === '123123') {
+                document.getElementById('admin-auth').classList.add('hidden');
+                fetchOrders(); // load data only after entering
+            } else {
+                document.getElementById('pin-error').classList.remove('hidden');
+            }
+        }
+
+        // Add typical "Enter" key listener
+        document.getElementById('admin-pin').addEventListener('keypress', function (e) {
+            if (e.key === 'Enter') {
+                checkPin();
+            }
+        });
+
+        // Supabase Initialization
+        const supabaseUrl = 'https://ehuixolpofiltajugzmw.supabase.co';
+        const supabaseKey = 'sb_publishable_2XgD6ZXQdbnEZWTdWwhcJA_LfeMH04D';
+        const supabaseClient = window.supabase.createClient(supabaseUrl, supabaseKey);
+
+        // State
+        let allOrders = [];
+        let allNotifications = [];
+
+        const monthNames = ["Януари", "Февруари", "Март", "Април", "Май", "Юни", "Юли", "Август", "Септември", "Октомври", "Ноември", "Декември"];
+
+        // Helper to format real calendar month from string "YYYY-M"
+        function formatCalendarMonth(curY, curMNum) {
+            return `${monthNames[curMNum]} ${curY}`;
+        }
+
+        function getAbsoluteMonthData(order) {
+            const dbDate = new Date(order.created_at);
+            const startY = dbDate.getFullYear();
+            const startM = dbDate.getMonth();
+            const absoluteStart = (startY * 12) + startM;
+
+            let curMDB = parseInt(order.current_month) || 1;
+            let absoluteCurrent = (curMDB < 1000) ? absoluteStart + (curMDB - 1) : curMDB;
+
+            const curY = Math.floor(absoluteCurrent / 12);
+            const curMNum = absoluteCurrent % 12;
+            const currentMStr = `${curY}-${curMNum}`;
+
+            return { absoluteStart, absoluteCurrent, curY, curMNum, currentMStr };
+        }
+
+        async function fetchOrders() {
+            const tbody = document.getElementById('orders-body');
+            tbody.innerHTML = '<tr><td colspan="7" class="p-8 text-center text-gold"><i data-lucide="loader" class="w-6 h-6 animate-spin mx-auto"></i></td></tr>';
+            lucide.createIcons();
+
+            try {
+                // Fetch orders
+                const { data: orders, error: ordersError } = await supabaseClient
+                    .from('orders')
+                    .select('*')
+                    .order('created_at', { ascending: false });
+
+                if (ordersError) throw ordersError;
+
+                // Fetch notifications
+                const { data: notifications, error: notifError } = await supabaseClient
+                    .from('notifications')
+                    .select('*')
+                    .order('created_at', { ascending: false });
+
+                if (notifError) console.warn("Could not fetch notifications (table might not exist yet):", notifError);
+
+                allOrders = orders || [];
+                allNotifications = notifications || [];
+
+                renderTable();
+
+            } catch (err) {
+                console.error("Error fetching admin table:", err);
+                tbody.innerHTML = `<tr><td colspan="7" class="p-8 text-center text-rose-400">Грешка: ${err.message}</td></tr>`;
+            }
+        }
+
+        function renderTable() {
+            const tbody = document.getElementById('orders-body');
+            tbody.innerHTML = '';
+
+            // Get filter values
+            const statusFilter = document.getElementById('filter-status').value;
+            const textFilter = document.getElementById('filter-search').value.toLowerCase();
+            const monthFilter = document.getElementById('filter-month').value;
+
+            // Apply filters
+            let filtered = allOrders.filter(o => {
+                // Status Filter
+                let passStatus = true;
+                const oStatus = o.status || 'new'; // default
+                if (statusFilter === 'active_new') passStatus = (oStatus === 'new' || oStatus === 'active');
+                else if (statusFilter !== 'all') passStatus = (oStatus === statusFilter);
+
+                // Text Filter
+                let passText = true;
+                if (textFilter) {
+                    const searchable = [
+                        o.child_name, o.parent_email, o.parent_phone, o.price, o.delivery_method
+                    ].join(' ').toLowerCase();
+                    passText = searchable.includes(textFilter);
+                }
+
+                // Month Filter - Current month is now a string "YYYY-M" (e.g., "2026-1")
+                // For old orders that just have an integer, we fall back or ignore them in the real filter
+                let passMonth = true;
+                if (monthFilter !== 'all') {
+                    const { currentMStr } = getAbsoluteMonthData(o);
+                    passMonth = (currentMStr === monthFilter);
+                }
+
+                return passStatus && passText && passMonth;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = '<tr><td colspan="7" class="p-8 text-center text-slate-500">Няма намерени поръчки по тези критерии.</td></tr>';
+                return;
+            }
+
+            filtered.forEach(order => {
+                const row = document.createElement('tr');
+                row.className = 'hover:bg-white/5 transition-colors group border-b border-white/5';
+
+                // Format Date
+                const d = new Date(order.created_at);
+                const formattedDate = d.toLocaleDateString('bg-BG') + ' ' + d.toLocaleTimeString('bg-BG', { hour: '2-digit', minute: '2-digit' });
+
+                // Format Last Sent Date
+                let lastSentStr = '-';
+                if (order.last_sent_date) {
+                    const lsd = new Date(order.last_sent_date);
+                    lastSentStr = lsd.toLocaleDateString('bg-BG');
+                }
+
+                // Delivery formatting
+                let addressStr = '';
+                let customText = '-';
+                if (order.delivery_details) {
+                    if (order.delivery_method === 'bgpost') {
+                        addressStr = `${order.delivery_details.names || ''}, ${order.delivery_details.city || ''}, ${order.delivery_details.address || ''}`;
+                    } else if (order.delivery_method === 'boxnow') {
+                        addressStr = `Автомат: ${order.delivery_details.lockerName || ''} (${order.delivery_details.lockerAddress || ''})`;
+                    }
+                    if (order.delivery_details.personalizationText) customText = `"${order.delivery_details.personalizationText}"`;
+                }
+
+                // Status mapping
+                let statusBadge = '<span class="px-2 py-1 rounded bg-slate-500/20 text-slate-400 text-xs">Неизвестен</span>';
+                const s = order.status || 'new';
+                if (s === 'new') statusBadge = '<span class="px-2 py-1 rounded bg-gold/20 text-gold border border-gold/30 text-xs animate-pulse">Нова</span>';
+                if (s === 'active') statusBadge = '<span class="px-2 py-1 rounded bg-sky-400/20 text-sky-400 border border-sky-400/30 text-xs">Активна</span>';
+                if (s === 'completed') statusBadge = '<span class="px-2 py-1 rounded bg-emerald-400/20 text-emerald-400 border border-emerald-400/30 text-xs text-center block w-full">Приключена</span>';
+
+                const { absoluteStart, absoluteCurrent, curY, curMNum } = getAbsoluteMonthData(order);
+                const totalM = order.plan_duration || (order.plan_id == '12' ? 12 : 6);
+
+                let monthsPassed = absoluteCurrent - absoluteStart;
+                let displayProgress = s === 'new' ? 0 : monthsPassed;
+                if (displayProgress > totalM) displayProgress = totalM;
+
+                const monthNameFriendly = formatCalendarMonth(curY, curMNum);
+
+                let progressBadge = '';
+                if (s !== 'completed') {
+                    progressBadge = `
+                        <div class="text-[10px] text-slate-300 bg-night-100 py-1.5 px-2 rounded-lg border border-white/5 inline-block text-center shadow-inner mt-2 w-full">
+                            Очаква: <span class="text-gold font-bold block text-xs mt-0.5">${monthNameFriendly}</span>
+                            <span class="block mt-1 text-slate-400">Писмо <span class="text-white">${displayProgress} / ${totalM}</span></span>
+                        </div>
+                    `;
+                }
+
+                // Get latest notification for this order
+                const orderNotifs = allNotifications.filter(n => n.order_id === order.id);
+                const notifCount = orderNotifs.length;
+                let notifBadge = '';
+
+                if (notifCount > 0) {
+                    const latestNotif = orderNotifs[0]; // sorted by created_at desc
+                    const sentDate = new Date(latestNotif.created_at).toLocaleDateString('bg-BG');
+                    let statusLabel = `<span class="flex items-center gap-1 text-sky-400 bg-sky-400/10 px-2 py-0.5 rounded border border-sky-400/20"><i data-lucide="bell" class="w-3 h-3"></i> Пратено</span>`;
+
+                    if (latestNotif.read_at) {
+                        statusLabel = `<span class="flex items-center gap-1 text-emerald-400 bg-emerald-400/10 px-2 py-0.5 rounded border border-emerald-400/20"><i data-lucide="eye" class="w-3 h-3"></i> Прочетено</span>`;
+                    }
+
+                    notifBadge = `
+                        <div class="mt-2 flex flex-col items-center gap-1">
+                            ${statusLabel}
+                            <button onclick="openHistoryModal('${order.id}')" class="text-[10px] text-slate-400 hover:text-gold transition-colors flex items-center gap-1 font-medium bg-white/5 px-2 py-1 rounded-lg border border-white/10 hover:border-gold/30">
+                                <i data-lucide="history" class="w-3 h-3"></i> История
+                                <span class="bg-gold text-night-300 px-1.5 rounded-full font-bold min-w-[1.2rem]">${notifCount}</span>
+                            </button>
+                        </div>
+                    `;
+                } else {
+                    notifBadge = `
+                        <div class="mt-2 text-center opacity-30 group-hover:opacity-100 transition-opacity">
+                            <button onclick="openHistoryModal('${order.id}')" class="text-[10px] text-slate-500 hover:text-gold transition-colors flex items-center gap-1 font-medium bg-white/5 px-2 py-1 rounded-lg border border-white/5">
+                                <i data-lucide="history" class="w-3 h-3"></i> История
+                                <span class="bg-slate-700 text-slate-400 px-1.5 rounded-full font-bold min-w-[1.2rem]">0</span>
+                            </button>
+                        </div>
+                    `;
+                }
+
+                // Parent Name
+                const pName = (order.delivery_details && order.delivery_details.parentName) ? order.delivery_details.parentName : '-';
+
+                row.innerHTML = `
+                    <td class="p-4">
+                        <input type="checkbox" class="order-cb w-4 h-4 cursor-pointer accent-gold border-white/20 rounded bg-night-200" value="${order.id}" data-abs-current="${absoluteCurrent}" data-abs-start="${absoluteStart}" data-total="${totalM}" data-status="${s}">
+                                        <p class="text-[10px] text-cream/40 mb-1">
+                                    Създадена: <span class="text-cream/80">${formattedDate}</span>
+                                </p>Последно пратено:<br><span class="text-sky-300 font-medium">${lastSentStr}</span>
+                    </td>
+                    <td class="p-4">
+                        <div class="font-bold text-cream">${order.child_name || '-'}</div>
+                        <div class="text-[11px] text-slate-400 mt-1 max-w-[180px] line-clamp-2 leading-tight" title='${customText.replace(/'/g, "&apos;")}'>
+                            Текст: <span class="text-slate-300 italic">${customText}</span>
+                        </div>
+                    </td>
+                    <td class="p-4">
+                        <div class="font-bold text-gold text-xs uppercase tracking-tight mb-1">${pName}</div>
+                        <div class="font-medium text-cream">${order.parent_email || '-'}</div>
+                        <div class="text-[11px] text-slate-400 mt-1"><i data-lucide="phone" class="w-3 h-3 inline"></i> ${order.parent_phone || '-'}</div>
+                    </td>
+                    <td class="p-4">
+                        <div class="text-sm text-slate-300 max-w-[200px] break-words leading-tight"><span class="text-gold uppercase text-[10px] tracking-wider block mb-1">${order.delivery_method || '-'}</span>${addressStr}</div>
+                    </td>
+                    <td class="p-4 text-center">
+                        ${statusBadge}
+                        ${progressBadge}
+                        ${notifBadge}
+                    </td>
+                    <td class="p-4 text-right font-serif font-bold text-lg text-cream whitespace-nowrap">
+                        ${order.price || '-'}
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+            lucide.createIcons();
+            updateBulkButtonState();
+        }
+
+        // Toggle all checkboxes
+        function toggleAllRows(source) {
+            const checkboxes = document.querySelectorAll('.order-cb');
+            checkboxes.forEach(cb => cb.checked = source.checked);
+            updateBulkButtonState();
+        }
+
+        // Update bulk button
+        document.addEventListener('change', (e) => {
+            if (e.target.classList.contains('order-cb') || e.target.id === 'selectAll') {
+                updateBulkButtonState();
+            }
+        });
+
+        function updateBulkButtonState() {
+            const checkedCount = document.querySelectorAll('.order-cb:checked').length;
+
+            const dpBtn = document.getElementById('bulk-dispatch-btn');
+            if (dpBtn) {
+                dpBtn.disabled = checkedCount === 0;
+                dpBtn.className = checkedCount === 0
+                    ? "text-sm bg-night-100/50 text-slate-500 border border-white/10 px-4 py-2 rounded-lg cursor-not-allowed flex items-center gap-2 whitespace-nowrap justify-center flex-1 sm:flex-none font-medium"
+                    : "text-sm bg-gold text-night-300 font-bold border border-gold px-4 py-2 rounded-lg hover:bg-yellow-400 transition-colors shadow-[0_0_15px_rgba(255,215,0,0.3)] flex items-center gap-2 flex-1 sm:flex-none justify-center";
+                dpBtn.innerHTML = `<i data-lucide="send" class="w-4 h-4"></i> Изпрати (${checkedCount})`;
+            }
+
+            const notifBtn = document.getElementById('bulk-notify-btn');
+            if (notifBtn) {
+                notifBtn.disabled = checkedCount === 0;
+                notifBtn.className = checkedCount === 0
+                    ? "text-sm bg-night-100/50 text-slate-500 border border-white/10 px-4 py-2 rounded-lg cursor-not-allowed flex items-center gap-2 whitespace-nowrap justify-center flex-1 sm:flex-none font-medium"
+                    : "text-sm border border-sky-400 text-sky-400 hover:bg-sky-400/10 px-4 py-2 rounded-lg transition-colors flex items-center gap-2 font-bold justify-center flex-1 sm:flex-none shadow-[0_0_10px_rgba(56,189,248,0.2)]";
+                notifBtn.innerHTML = `<i data-lucide="bell" class="w-4 h-4"></i> Известие (${checkedCount})`;
+            }
+
+            if (checkedCount > 0) lucide.createIcons();
+        }
+
+        async function processBulkDispatch() {
+            const checkedBoxes = Array.from(document.querySelectorAll('.order-cb:checked'));
+            if (checkedBoxes.length === 0) return;
+
+            if (!confirm(`Сигурни ли сте, че искате да отбележите ${checkedBoxes.length} поръчки като изпратени за текущия им месец? Те ще преминат към следващия календарен месец след това.`)) return;
+
+            const btn = document.getElementById('bulk-dispatch-btn');
+            btn.innerHTML = `<i data-lucide="loader" class="w-4 h-4 animate-spin"></i> Обработка...`;
+            btn.disabled = true;
+
+            const nowISO = new Date().toISOString();
+            let successCount = 0;
+            let errorCount = 0;
+
+            for (const cb of checkedBoxes) {
+                const id = cb.value;
+                const currentStatus = cb.getAttribute('data-status');
+                if (currentStatus === 'completed') continue;
+
+                let absCurrent = parseInt(cb.getAttribute('data-abs-current'));
+                const absStart = parseInt(cb.getAttribute('data-abs-start'));
+                const totM = parseInt(cb.getAttribute('data-total'));
+
+                let nextStatus = 'active';
+                // calculate progress if we dispatch this month
+                let monthsPassedAfterDispatch = (absCurrent - absStart) + 1;
+
+                let dbUpdateData = {
+                    status: nextStatus,
+                    last_sent_date: nowISO
+                };
+
+                if (monthsPassedAfterDispatch >= totM) {
+                    dbUpdateData.status = 'completed';
+                    // keep current month the same when completed
+                } else {
+                    dbUpdateData.current_month = absCurrent + 1; // It's just a simple integer addition now
+                }
+
+                const { error } = await supabaseClient
+                    .from('orders')
+                    .update(dbUpdateData)
+                    .eq('id', id); // Supabase usually handles string-to-bigint, but keeping it as is.
+
+                if (error) {
+                    console.error('Failed to update order ' + id, error);
+                    errorCount++;
+                } else {
+                    successCount++;
+                }
+            }
+
+            alert(`Готово!\nУспешно обработени: ${successCount}\nГрешки: ${errorCount}`);
+
+            const masterCb = document.getElementById('selectAll');
+            if (masterCb) masterCb.checked = false;
+
+            fetchOrders();
+        }
+
+        // ==========================================
+        // Notifications Logic
+        // ==========================================
+
+        function getSelectedOrders() {
+            const checkedBoxes = Array.from(document.querySelectorAll('.order-cb:checked'));
+            return checkedBoxes.map(cb => {
+                // Use == instead of === because cb.value is string and o.id might be bigint/number
+                return allOrders.find(o => String(o.id) === String(cb.value));
+            }).filter(Boolean);
+        }
+
+        function openNotificationModal() {
+            const selected = getSelectedOrders();
+            if (selected.length === 0) return;
+
+            document.getElementById('notification-modal').classList.remove('hidden');
+            document.getElementById('notification-modal').classList.add('flex');
+            updateNotificationPreview();
+        }
+
+        function closeNotificationModal() {
+            document.getElementById('notification-modal').classList.add('hidden');
+            document.getElementById('notification-modal').classList.remove('flex');
+            document.getElementById('notification-text').value = '';
+            document.getElementById('notification-preview').innerText = 'Изберете поръчки и въведете текст, за да видите преглед.';
+        }
+
+        function updateNotificationPreview() {
+            const text = document.getElementById('notification-text').value;
+            const selected = getSelectedOrders();
+            const previewEl = document.getElementById('notification-preview');
+
+            if (selected.length === 0 || !text) {
+                previewEl.innerText = text ? "Изберете поръчка първо." : 'Изберете поръчки и въведете текст, за да видите преглед.';
+                return;
+            }
+
+            const firstOrder = selected[0];
+            const childName = firstOrder.child_name || 'Детето';
+            const parentName = (firstOrder.delivery_details && firstOrder.delivery_details.parentName) ? firstOrder.delivery_details.parentName.split(' ')[0] : 'Родител';
+
+            let previewText = text.replace(/XXXX/g, parentName).replace(/YYYY/g, childName);
+            previewEl.innerText = previewText;
+        }
+
+        async function sendNotifications() {
+            const text = document.getElementById('notification-text').value;
+            const selected = getSelectedOrders();
+            if (!text || selected.length === 0) return;
+
+            const btn = document.getElementById('send-notification-btn');
+            btn.innerHTML = `<i data-lucide="loader" class="w-4 h-4 animate-spin"></i> Изпращане...`;
+            btn.disabled = true;
+
+            let success = 0;
+            let errors = 0;
+
+            for (const order of selected) {
+                // Ensure order has user_id
+                if (!order.user_id) {
+                    console.warn('Order row missing user_id. Cannot send notification.', order);
+                    errors++;
+                    continue;
+                }
+
+                const childName = order.child_name || 'Детето';
+                const parentName = (order.delivery_details && order.delivery_details.parentName) ? order.delivery_details.parentName.split(' ')[0] : 'Родител';
+
+                const finalMsg = text.replace(/XXXX/g, parentName).replace(/YYYY/g, childName);
+
+                const { error } = await supabaseClient
+                    .from('notifications')
+                    .insert({
+                        user_id: order.user_id,
+                        order_id: order.id,
+                        message: finalMsg
+                        // created_at is default now(), read_at is null
+                    });
+
+                if (error) {
+                    console.error('Failed to insert notification for order ' + order.id, error);
+                    errors++;
+                } else {
+                    success++;
+                }
+            }
+
+            alert(`Известията бяха изпратени!\nУспешни: ${success}\nГрешки: ${errors}`);
+
+            const masterCb = document.getElementById('selectAll');
+            if (masterCb) masterCb.checked = false;
+
+            closeNotificationModal();
+            btn.innerHTML = `<i data-lucide="send" class="w-4 h-4"></i> Изпрати на избраните`;
+            btn.disabled = false;
+
+            fetchOrders();
+        }
+
+        // ==========================================
+        // History Modal Logic
+        // ==========================================
+        function openHistoryModal(orderId) {
+            const order = allOrders.find(o => String(o.id) === String(orderId));
+            if (!order) return;
+
+            const modal = document.getElementById('history-modal');
+            const list = document.getElementById('history-list');
+            const subtitle = document.getElementById('history-subtitle');
+
+            const pName = (order.delivery_details && order.delivery_details.parentName) ? order.delivery_details.parentName : 'Родител';
+            subtitle.textContent = `${pName} / ${order.child_name || 'Дете'}`;
+
+            const orderNotifs = allNotifications.filter(n => n.order_id === order.id);
+
+            if (orderNotifs.length === 0) {
+                list.innerHTML = `
+                    <div class="text-center py-12 text-slate-500 italic">
+                        <i data-lucide="mailbox" class="w-12 h-12 mx-auto mb-3 opacity-20"></i>
+                        Няма изпратени съобщения до момента.
+                    </div>
+                `;
+            } else {
+                list.innerHTML = orderNotifs.map(n => {
+                    const d = new Date(n.created_at);
+                    const dStr = d.toLocaleDateString('bg-BG') + ' ' + d.toLocaleTimeString('bg-BG', { hour: '2-digit', minute: '2-digit' });
+
+                    let statusLabel = `<span class="text-[10px] text-sky-400 bg-sky-400/10 px-2 py-0.5 rounded border border-sky-400/20">Изпратено</span>`;
+                    if (n.read_at) {
+                        const r = new Date(n.read_at);
+                        const rStr = r.toLocaleDateString('bg-BG') + ' ' + r.toLocaleTimeString('bg-BG', { hour: '2-digit', minute: '2-digit' });
+                        statusLabel = `<span class="text-[10px] text-emerald-400 bg-emerald-400/10 px-2 py-0.5 rounded border border-emerald-400/20">Прочетено: ${rStr}</span>`;
+                    }
+
+                    return `
+                        <div class="bg-night-100 p-4 rounded-xl border border-white/5 hover:border-white/10 transition-colors">
+                            <div class="flex justify-between items-start mb-2">
+                                <span class="text-[10px] text-slate-500 font-bold uppercase tracking-widest">${dStr}</span>
+                                ${statusLabel}
+                            </div>
+                            <div class="text-sm text-cream leading-relaxed whitespace-pre-wrap">${n.message}</div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function closeHistoryModal() {
+            document.getElementById('history-modal').classList.add('hidden');
+            document.getElementById('history-modal').classList.remove('flex');
+        }
+    </script>
+</body>
+
+</html>

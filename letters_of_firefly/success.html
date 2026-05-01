@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="bg">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="robots" content="noindex, nofollow">
+    <title>Поръчката е Приета | Писмата на Светулката</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+        href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Inter:wght@400;500;600&display=swap"
+        rel="stylesheet">
+
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Fraunces"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        night: {
+                            100: 'var(--color-night-100)',
+                            200: 'var(--color-night-200)',
+                            300: 'var(--color-night-300)',
+                        },
+                        gold: 'var(--color-gold)',
+                        cream: 'var(--color-cream)',
+                    },
+                    animation: {
+                        'float-slow': 'float 8s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: 0.6, transform: 'scale(1)' },
+                            '50%': { opacity: 1, transform: 'scale(1.1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style type="text/tailwindcss">
+        @layer utilities {
+            :root {
+                --color-gold: #FFD700;
+                --color-gold-dark: #A07808;
+                --color-gold-muted: #7A5C06;
+                --color-night-300: #348888;
+                --color-night-200: #348888;
+                --color-night-100: #348888;
+                --color-cream: #FAF6EE;
+            }
+
+            :focus-visible {
+                outline: 2px solid var(--color-gold);
+                outline-offset: 2px;
+            }
+
+            .glass-panel {
+                background-color: rgba(255, 255, 255, 0.05);
+                backdrop-filter: blur(24px);
+                border: 1px solid rgba(255, 255, 255, 0.1);
+            }
+            @media (max-width: 1023px) {
+                ::-webkit-scrollbar { display: none; }
+                html { -ms-overflow-style: none; scrollbar-width: none; }
+            }
+            
+            @media (min-width: 1024px) {
+                ::-webkit-scrollbar { width: 8px; display: block; }
+                ::-webkit-scrollbar-track { background: var(--color-night-200); }
+                ::-webkit-scrollbar-thumb { background: var(--color-gold-dark); border-radius: 4px; }
+                ::-webkit-scrollbar-thumb:hover { background: var(--color-gold); }
+            }
+        }
+    </style>
+</head>
+
+<body class="bg-night-300 text-cream h-screen flex items-center justify-center px-4 relative overflow-hidden selection:bg-gold/30 selection:text-gold font-sans">
+
+    <!-- Background -->
+    <div
+        class="fixed inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHdpZHRoPSI0MDAiIGhlaWdodD0iNDAwIj48ZmlsdGVyIGlkPSJnoiPjxmZVR1cmJ1bGVuY2UgdHlwZT0iZnJhY3RhbE5vaXNlIiBiYXNlRnJlcXVlbmN5PSIwLjY1IiBudW1PY3RhdmVzPSIzIiBzdGl0Y2hUaWxlcz0ic3RpdGNoIi8+PC9maWx0ZXI+PHJlY3Qgd2lkdGg9IjEwMCUiIGhlaWdodD0iMTAwJSIgZmlsdGVyPSJ1cmwoI2cpIiBvcGFjaXR5PSIwLjA1Ii8+PC9zdmc+')] opacity-20 pointer-events-none z-0 mix-blend-overlay">
+    </div>
+    <div class="fixed inset-0 bg-gradient-to-br from-night-300 via-night-200 to-night-100 -z-10"></div>
+    <div
+        class="fixed top-0 left-0 w-[500px] h-[500px] bg-indigo-600/10 rounded-full blur-[120px] -translate-x-1/2 -translate-y-1/2 -z-10 animate-pulse-glow">
+    </div>
+    <div
+        class="fixed bottom-0 right-0 w-[600px] h-[600px] bg-purple-900/10 rounded-full blur-[120px] translate-x-1/3 translate-y-1/3 -z-10 animate-pulse-glow" style="animation-delay: 2s;">
+    </div>
+
+    <div id="success-card" data-aos="zoom-in" data-aos-duration="1000" class="relative z-10 w-full max-w-lg">
+        <div
+            class="glass-panel rounded-3xl p-5 md:p-8 text-center shadow-[0_0_50px_rgba(255,215,0,0.15)] relative overflow-hidden group">
+
+            <div
+                class="absolute inset-0 bg-gradient-to-r from-transparent via-white/5 to-transparent -translate-x-full group-hover:translate-x-full transition-transform duration-1000">
+            </div>
+
+            <div class="w-12 h-12 md:w-20 md:h-20 bg-gold/10 rounded-full flex items-center justify-center mx-auto mb-4 md:mb-6 border border-gold/30 shadow-[0_0_30px_rgba(255,215,0,0.2)]">
+                <i data-lucide="check" class="w-6 h-6 md:w-10 md:h-10 text-gold animate-[bounce_2s_infinite]"></i>
+            </div>
+
+            <h1
+                class="text-2xl md:text-4xl font-serif font-bold text-transparent bg-clip-text bg-gradient-to-r from-gold via-yellow-200 to-gold mb-3 md:mb-4 leading-tight">
+                Магията е задвижена!
+            </h1>
+
+            <p class="text-sm md:text-base text-slate-300 mb-4 md:mb-6 leading-relaxed">
+                Благодарим ви! Поръчката е получена успешно. <br class="hidden md:block">
+                Нашите горски помощници вече подготвят перото и мастилото.
+            </p>
+
+            <div class="bg-night-100/50 rounded-xl p-3 md:p-5 mb-5 md:mb-6 border border-white/5 text-xs md:text-sm text-slate-300">
+                <p>Ще се свържем с вас скоро за потвърждение.</p>
+                <p class="mt-1 text-gold/80 italic font-serif">"Всяко писмо носи частица светлина..."</p>
+            </div>
+
+            <a href="index.html"
+                class="inline-flex items-center gap-2 bg-gold text-night-300 px-6 py-2 md:px-8 md:py-3 rounded-xl font-bold hover:bg-yellow-400 transition-all shadow-[0_0_20px_rgba(255,215,0,0.3)] hover:scale-105 text-sm">
+                <i data-lucide="arrow-left" class="w-4 h-4"></i>
+                Обратно към началото
+            </a>
+        </div>
+    </div>
+
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        // Initialize Lucide Icons and AOS
+        window.addEventListener('DOMContentLoaded', function () {
+            lucide.createIcons();
+            AOS.init({
+                duration: 1000,
+                once: true
+            });
+        });
+    </script>
+    <!-- Messenger Chat Button -->
+    <a href="https://m.me/YOUR_PAGE_NAME" target="_blank"
+        class="fixed bottom-6 right-6 z-[100] scale-75 md:scale-100 hover:scale-110 md:hover:scale-110 transition-all duration-300 animate-bounce-slow drop-shadow-[0_4px_12px_rgba(0,132,255,0.5)] group">
+
+        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" class="w-[60px] h-[60px]">
+            <defs>
+                <linearGradient id="messenger-grad" x1="0%" y1="0%" x2="100%" y2="100%">
+                    <stop offset="0%" style="stop-color:#00C6FF;stop-opacity:1" />
+                    <stop offset="100%" style="stop-color:#0078FF;stop-opacity:1" />
+                </linearGradient>
+            </defs>
+            <path fill="url(#messenger-grad)"
+                d="M256 0C114.6 0 0 106.1 0 237c0 70 36.5 132.5 94.2 175.3v93.2l85.9-47.2c24 6.7 49.5 10.4 75.9 10.4 141.4 0 256-106.1 256-237S397.4 0 256 0z" />
+            <path fill="#ffffff" d="M278 317l-63-67-122 67 134-143 63 67 122-67-134 143z" />
+        </svg>
+
+        <span
+            class="absolute right-full mr-4 top-1/2 -translate-y-1/2 bg-white text-gray-800 px-4 py-2 rounded-xl text-sm font-bold opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap shadow-lg pointer-events-none font-sans">
+            Пишете ни
+            <span class="absolute top-1/2 -translate-y-1/2 -right-1 w-2 h-2 bg-white rotate-45"></span>
+        </span>
+    </a>
+    <!-- Page Loading Spinner -->
+    <div id="page-loader"
+        class="fixed inset-0 bg-night-300 z-[9999] flex items-center justify-center transition-opacity duration-500">
+        <div class="relative">
+            <div class="animate-spin rounded-full h-20 w-20 border-t-4 border-b-4 border-gold"></div>
+            <div class="absolute inset-0 flex items-center justify-center">
+                <div class="h-3 w-3 bg-gold rounded-full animate-pulse"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        window.addEventListener('load', function () {
+            const loader = document.getElementById('page-loader');
+            if (!loader) return;
+            setTimeout(() => {
+                loader.style.opacity = '0';
+                setTimeout(() => {
+                    loader.style.display = 'none';
+                }, 500);
+            }, 300);
+        });
+    </script>
+</body>
+
+</html>

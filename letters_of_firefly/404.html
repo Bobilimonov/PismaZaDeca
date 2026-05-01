@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="bg" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Страницата не е намерена | Писмата на Светулката</title>
+    <link rel="icon" type="image/png" href="favicon.png">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@400;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        serif: ['"Fraunces"', 'serif'],
+                        sans: ['"Inter"', 'sans-serif'],
+                    },
+                    colors: {
+                        night: {
+                            100: '#2A6B6B',
+                            200: '#1F5555',
+                            300: '#1A4A4A',
+                        },
+                        gold: {
+                            DEFAULT: '#FFD700',
+                            light: '#E0B020',
+                            glow: 'rgba(255, 215, 0, 0.3)',
+                        },
+                        cream: '#FAF6EE',
+                    },
+                    backgroundImage: {
+                        'mesh-gradient': 'radial-gradient(at 0% 0%, hsla(130, 40%, 8%, 1) 0, transparent 50%), radial-gradient(at 50% 0%, hsla(110, 50%, 5%, 1) 0, transparent 50%), radial-gradient(at 100% 0%, hsla(90, 60%, 8%, 1) 0, transparent 50%)',
+                    },
+                    animation: {
+                        'float-slow': 'float 8s ease-in-out infinite',
+                        'pulse-glow': 'pulseGlow 4s ease-in-out infinite',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        pulseGlow: {
+                            '0%, 100%': { opacity: 0.6, transform: 'scale(1)' },
+                            '50%': { opacity: 1, transform: 'scale(1.1)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="style.css">
+    <style>
+        .text-glow {
+            text-shadow: 0 0 25px rgba(200, 150, 12, 0.4);
+        }
+    </style>
+</head>
+
+<body class="bg-night-300 text-[#1A4A4A] h-[100dvh] w-full overflow-hidden selection:bg-gold/30 selection:text-[#1A4A4A] m-0 p-0">
+
+    <!-- Simplified Navigation -->
+    <nav id="main-nav" class="fixed top-0 left-0 w-full z-50 transition-all duration-300 backdrop-blur-sm border-b border-white/5 py-4 bg-night-300/90 shadow-lg">
+        <div class="w-full px-2 sm:px-4 lg:px-[1.5vw] flex justify-center items-center">
+            <a href="index.html" class="text-xl font-serif font-bold text-cream tracking-wider flex items-center gap-2 hover:scale-105 transition-transform duration-300">
+                <i data-lucide="sparkles" class="text-gold w-5 h-5"></i> Писмата на Светулката
+            </a>
+        </div>
+    </nav>
+
+    <!-- Main 404 Content -->
+    <main class="relative h-[100dvh] w-full flex flex-col items-center justify-center px-4 overflow-hidden bg-night-300">
+        <!-- Magic Background Gradient Elements -->
+        <div class="absolute inset-0 bg-mesh-gradient opacity-40 z-0 pointer-events-none"></div>
+        <div class="absolute w-full h-full top-0 left-0 flex justify-center overflow-hidden z-[1] pointer-events-none">
+            <div class="w-[300px] h-[300px] md:w-[600px] md:h-[600px] bg-gold/5 rounded-full blur-[80px] md:blur-[100px] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 opacity-60"></div>
+        </div>
+
+        <div class="relative z-10 text-center mx-auto flex flex-col items-center justify-center w-full max-w-2xl h-full pt-[70px] pb-[clamp(10px,3vh,30px)]" style="gap: clamp(1rem, 4vh, 2.5rem);">
+            
+            <!-- Floating Character Box -->
+            <div class="relative animate-float-slow group mt-6 md:mt-12">
+                <div class="flex flex-shrink-0 items-center justify-center relative transition-transform duration-500 group-hover:scale-110 mx-auto" style="width: clamp(100px, 20vh, 200px); height: clamp(100px, 20vh, 200px);">
+                    <img src="assets/svetulcho.webp" alt="Светулчо е объркан" class="w-[140%] h-[140%] object-contain drop-shadow-[0_20px_20px_rgba(0,0,0,0.5)] z-10 relative">
+                </div>
+                <!-- Cute Dialogue Bubble -->
+                <div class="absolute -left-6 md:-left-20 -top-8 md:-top-16 bg-night-200 border border-gold/40 px-3 py-1.5 md:px-4 md:py-2 rounded-2xl shadow-[0_5px_15px_rgba(0,0,0,0.3)] text-cream text-[10px] sm:text-xs md:text-sm font-medium animate-pulse shadow-gold/10 whitespace-nowrap z-20">
+                    Къде попаднахме? 🍃
+                    <!-- Bubble Tail Outer (Gold Border) -->
+                    <div class="absolute -bottom-2 md:-bottom-2.5 right-6 md:right-8 w-0 h-0 border-l-[8px] md:border-l-[10px] border-l-transparent border-t-[8px] md:border-t-[10px] border-t-gold/40 border-r-[8px] md:border-r-[10px] border-r-transparent"></div>
+                    <!-- Bubble Tail Inner (Background Color) -->
+                    <div class="absolute -bottom-[7px] md:-bottom-[8.5px] right-6 md:right-8 w-0 h-0 border-l-[8px] md:border-l-[10px] border-l-transparent border-t-[8px] md:border-t-[10px] border-t-night-200 border-r-[8px] md:border-r-[10px] border-r-transparent"></div>
+                </div>
+            </div>
+
+            <!-- Error Title -->
+            <h1 class="font-serif font-bold text-transparent bg-clip-text bg-gradient-to-br from-gold-light via-gold to-yellow-600 text-glow leading-none select-none m-0" style="font-size: clamp(5rem, 15vh, 10rem);">
+                404
+            </h1>
+
+            <!-- Message -->
+            <div class="flex flex-col" style="gap: clamp(0.5rem, 1.5vh, 1rem);">
+                <h2 class="font-serif font-bold text-cream m-0 px-2 leading-tight" style="font-size: clamp(1.2rem, 3.5vh, 2rem);">
+                    Олеле! Изглежда сте се загубили...
+                </h2>
+                <p class="text-slate-300 max-w-[16rem] sm:max-w-md md:max-w-lg mx-auto font-light leading-relaxed px-2 m-0" style="font-size: clamp(0.9rem, 1.8vh, 1.15rem);">
+                    Тази пътека не води наникъде. Но не се тревожете, нашите светулки знаят пътя обратно към дома!
+                </p>
+            </div>
+
+            <!-- Back Button -->
+            <a href="index.html" class="flex-shrink-0 group relative px-6 py-3 md:px-8 md:py-4 bg-gold text-night-300 font-bold rounded-2xl overflow-hidden transition-all duration-300 hover:scale-[1.03] inline-flex items-center gap-2 shadow-[0_0_20px_rgba(200,150,12,0.4)] hover:shadow-[0_0_30px_rgba(200,150,12,0.6)]">
+                <i data-lucide="arrow-left" class="w-4 h-4 md:w-5 md:h-5 group-hover:-translate-x-1 transition-transform"></i>
+                <span class="relative z-10" style="font-size: clamp(0.9rem, 2vh, 1.125rem);">Към светлината</span>
+            </a>
+        </div>
+    </main>
+
+    <script>
+        lucide.createIcons();
+    </script>
+    <script src="script.js"></script>
+</body>
+</html>
